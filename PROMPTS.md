@@ -27,3 +27,5 @@
 **Result:** Built the six-stop tour, captured rendered views, and verified keyboard navigation, emulated touch, and the illustrated fallback.
 
 **Kept / changed:** Kept the free University scene. Added lab and athletics props, elevated camera views, and six stop images. Used Sites for the public deployment because Netlify required an account claim.
+
+**Verification note:** Published the GitHub repository and the live tour. A clean clone built successfully. The signed-out desktop and emulated phone checks passed.

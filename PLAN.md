@@ -43,3 +43,4 @@ Use Vite, three.js, and the free Polyfork University kit in a static site. Suppo
 - Dec 1 · Adapted the generic route to Gallaudet and confirmed free access to the University kit. Chose a stylized model and low-poly extras to fit the deadline.
 - Dec 1 · Built the tour using the kit’s published layout, elevated camera views for indoor stops, and locally captured images. Passed desktop Chrome and emulated touch checks.
 - Dec 1 · Selected Sites for static hosting because Netlify required an account claim for a durable URL. Physical phone verification is pending.
+- Dec 1 · Published the public GitHub repository and Sites deployment. Built from a clean GitHub clone using the README and verified the signed-out live tour in desktop Chrome and an emulated phone browser.

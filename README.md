@@ -37,4 +37,4 @@ The six stops live in [src/waypoints.json](src/waypoints.json). Edit each stop�
 
 ## Testing and limitations
 
-The tour uses elevated camera views for the model’s interior rooms. The scenes are stylized approximations, and the layout should be used for orientation only. If WebGL or the kit fails, visitors can still advance through the images and descriptions. Tested locally in desktop Chrome on macOS and with an iPhone 14 viewport and touch emulation. Physical-phone testing is pending.
+The tour uses elevated camera views for the model’s interior rooms. The scenes are stylized approximations, and the layout should be used for orientation only. If WebGL or the kit fails, visitors can still advance through the images and descriptions. Verified the live site while signed out in desktop Chrome on macOS and in an emulated iPhone 14 viewport with touch. Local testing also covered the animated loop, backward navigation, and repeated input during a transition. Physical phone testing is pending.
