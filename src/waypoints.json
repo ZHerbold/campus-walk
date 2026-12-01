@@ -1,0 +1,44 @@
+[
+  {
+    "id": "front-gate", "order": 1, "title": "Florida Avenue Front Gate", "category": "Arrival",
+    "description": "Start at Gallaudet’s historic front gate on Florida Avenue NE in Washington, D.C. From here, the tour heads to the Tower Clock, the library, the science labs, the Ely Center, and the athletics fields.",
+    "position": [13.4, 6.1, 22.4], "lookAt": [2.3, 2.9, 23.3], "kitPart": "main-gate-arch-with-lodges",
+    "photo": "/stops/front-gate.jpg", "durationSec": 45,
+    "sourceLabel": "Official campus map", "sourceUrl": "https://gallaudet.edu/wp-content/uploads/2022/01/GU_Campus_Map_8.5x11-FINAL.pdf"
+  },
+  {
+    "id": "chapel-hall", "order": 2, "title": "Chapel Hall and Tower Clock", "category": "Campus history",
+    "description": "Built in 1870, Chapel Hall once served as a chapel, auditorium, exhibition space, and dining hall. Its Tower Clock remains one of Gallaudet’s most recognizable landmarks.",
+    "position": [13, 7.4, 26.3], "lookAt": [1.5, 6.4, 29], "kitPart": "clock-tower",
+    "photo": "/stops/chapel-hall.jpg", "durationSec": 45,
+    "sourceLabel": "Read about Chapel Hall", "sourceUrl": "https://gallaudet.edu/museum/history/campus-landmarks-you-wont-want-to-miss/"
+  },
+  {
+    "id": "library", "order": 3, "title": "University Library", "category": "Study and research",
+    "description": "Visit the University Library in room 1221 of the I. King Jordan Student Academic Center. Look for reservable study spaces, subject research guides, and resources about Deaf history and culture.",
+    "position": [22.5, 4.65, 8.8], "lookAt": [19.3, 1, 4.5], "kitPart": "library-book-stack-double-sided",
+    "photo": "/stops/library.jpg", "durationSec": 45,
+    "sourceLabel": "Check official library hours", "sourceUrl": "https://gallaudet.libcal.com/hours"
+  },
+  {
+    "id": "science-labs", "order": 4, "title": "Hall Memorial Building Science Labs", "category": "Academics",
+    "description": "Undergraduates can conduct research alongside faculty in fields such as molecular genetics and ecology. The open DeafSpace lab layout supports visual communication and collaboration.",
+    "position": [30.8, 4.65, 9.5], "lookAt": [27.6, 1.1, 4.1], "kitPart": "computer-bench-run-lit-monitors",
+    "photo": "/stops/science-labs.jpg", "durationSec": 45,
+    "sourceLabel": "Explore the science labs", "sourceUrl": "https://visit.gallaudet.edu/science-labs/"
+  },
+  {
+    "id": "ely-center", "order": 5, "title": "Ely Center", "category": "Student life",
+    "description": "The second floor of Ely Center houses Gallaudet’s DeafSpace gaming arena. It gives the campus community a place to play together and supports the university’s varsity esports program.",
+    "position": [13, 4.65, 19.3], "lookAt": [10.8, 1, 15.9], "kitPart": "union-stage-with-backdrop",
+    "photo": "/stops/ely-center.jpg", "durationSec": 45,
+    "sourceLabel": "Explore Gallaudet Esports", "sourceUrl": "https://gallaudet.edu/life/esports/"
+  },
+  {
+    "id": "hotchkiss-field", "order": 6, "title": "Hotchkiss Field and Berg Track", "category": "Athletics",
+    "description": "Hotchkiss Field and Berg Track are part of Gallaudet’s athletics grounds. The grounds host Bison sports and intramurals, including student-run flag football and Ultimate Frisbee.",
+    "position": [17.2, 6.6, 34], "lookAt": [8.5, 0.65, 39.6], "kitPart": "bleacher-stand-run",
+    "photo": "/stops/hotchkiss-field.jpg", "durationSec": 45,
+    "sourceLabel": "Explore Hotchkiss Field", "sourceUrl": "https://visit.gallaudet.edu/hotchkiss-field/"
+  }
+]

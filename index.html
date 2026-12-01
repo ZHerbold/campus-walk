@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A six-stop guided 3D tour of Gallaudet University.">
+  <meta name="theme-color" content="#142c34">
+  <title>Campus Walk | Gallaudet University</title>
+  <script type="importmap">{"imports":{"three":"/vendor/three.module.js","three/addons/":"/vendor/addons/"}}</script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="identity"><span class="seal" aria-hidden="true">CW</span><div><h1>Campus Walk</h1><p>Gallaudet University · Washington, D.C.</p></div></div>
+    <a class="map-link" href="https://gallaudet.edu/wp-content/uploads/2022/01/GU_Campus_Map_8.5x11-FINAL.pdf">Official campus map</a>
+  </header>
+
+  <main>
+    <section class="scene" aria-label="Campus scene">
+      <div id="scene-image" aria-hidden="true"></div>
+      <canvas id="campus" hidden aria-hidden="true"></canvas>
+      <span id="marker" hidden aria-hidden="true"></span>
+      <p id="scene-status" role="status">Loading the 3D campus…</p>
+    </section>
+
+    <aside class="guide" aria-label="Tour guide">
+      <div class="guide-top">
+        <span>Guided tour</span>
+        <span id="count">01 / 06</span>
+      </div>
+      <ol id="route" aria-label="Tour stops"></ol>
+      <article aria-live="polite" aria-atomic="true">
+        <p id="category" class="category"></p>
+        <h2 id="stop-title"></h2>
+        <p id="description"></p>
+        <a id="source"></a>
+      </article>
+      <figure id="photo-frame" hidden><img id="photo" alt="" width="800" height="450"></figure>
+      <nav aria-label="Tour navigation" class="controls">
+        <button type="button" id="back">Back</button>
+        <button type="button" id="next">Next stop</button>
+      </nav>
+      <p class="credit">Student project · Stylized campus model</p>
+    </aside>
+  </main>
+  <noscript>This tour needs JavaScript.</noscript>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
