@@ -91,3 +91,16 @@ test('Field House parking nestles against the grade behind the building', async 
   const portal = garagePoint(garage, garage.width / 2 + 3, garage.portalZ)
   assert.ok(gradeAt(...portal) < surface - 1.4)
 })
+
+test('KDES parking follows the school at the upper deck elevation', async () => {
+  const { garages, groundAt, gradeAt, garagePoint } = await import('../src/terrain.js')
+  const garage = garages.find(garage => garage.id === 'kdes')
+  const [lower, surface] = garage.decks
+  assert.ok(garage.width >= 110 && garage.length <= 23)
+  const west = garagePoint(garage, -garage.width / 2, 0)
+  const east = garagePoint(garage, garage.width / 2, 0)
+  assert.ok(west[0] < 350 && east[0] > 450 && east[1] < west[1] - 40)
+  assert.ok(lower < surface - 2.5)
+  assert.ok(Math.abs(surface - groundAt(...garage.center)) < 0.5)
+  assert.ok(gradeAt(...garage.center) > surface - 0.5)
+})

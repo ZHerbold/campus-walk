@@ -89,3 +89,23 @@
 **Result:** Reduced the guided route to 15 stops by removing the garage viewpoints from navigation and the jump menu.
 
 **Kept / changed:** Retained the campus garage models, the residence halls, both schools, and the North Residence Halls and Upper Dining Plaza viewpoints.
+
+## 2026-12-03 02:21 EST · Codex
+
+**Prompt:** Looks good. Can you check KDES garage though?
+
+**MCP calls:** Computer Use (Chrome) for Google Maps satellite imagery and Street View. Web search for Gallaudet Public Safety's parking information.
+
+**Result:** Gallaudet lists upper and lower garage levels. The imagery shows a long, narrow upper parking deck running along the north side of KDES, with a low concrete parapet and a stair connection to the hillside. The model uses a compact, freestanding two-deck garage. The imagery did not verify the lower-level layout.
+
+**Kept / changed:** Recorded the review. The garage geometry and 15-stop tour were left as they were.
+
+## 2026-12-03 02:36 EST · Codex
+
+**Prompt:** Can you go ahead and fix that
+
+**MCP calls:** Sites `get_site`, `create_source_repository_write_credential`, `save_site_version`, and `deploy_site_version` for the existing Campus Walk site.
+
+**Result:** Rebuilt the KDES garage from the satellite and Street View references checked in the previous task. Matched the long upper deck, concrete parapets, and hillside stair connection to the school and terrain. The lower level is represented by a recessed volume because its layout was unverified. Checked the updated scene in Chrome, refreshed the illustrated KDES view, and ran the tests and production build.
+
+**Kept / changed:** The tour still has 15 stops, with KDES at stop 10 and the garages outside the guided route. Updated the KDES garage geometry, the illustrated school view, and the source notes.

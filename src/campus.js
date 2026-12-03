@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import campus from './campus-map.json'
 import { addParking } from './parking.js'
-import { diningDeck, gradeAt, groundAt, terrainGrid } from './terrain.js'
+import { diningDeck, garages, garagePoint, gradeAt, groundAt, terrainGrid } from './terrain.js'
 
 const palettes = {
   historic: ['#9a6250', '#505a56', '#dbc3a2'],
@@ -195,12 +195,16 @@ function inside([x, z], ring) {
 
 function addTrees(group, model) {
   const avenues = campus.paths.flatMap(path => path.points)
+  const kdes = garages.find(garage => garage.id === 'kdes')
+  const garageClearance = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, z]) =>
+    garagePoint(kdes, x * (kdes.width / 2 + 3), z * (kdes.length / 2 + 3)))
   const sites = []
   for (let x = -310; x < 500; x += 37) {
     for (let z = -550; z < 265; z += 37) {
       const noise = Math.sin(x * 13 + z * 7)
       const point = [x + 12 * noise, z + 8 * Math.cos(z + x)]
       if (noise < -0.13 || !inside(point, campus.boundary)) continue
+      if (inside(point, garageClearance)) continue
       if (campus.buildings.some(({ footprint }) => inside(point, footprint) || footprint.some(p => Math.hypot(point[0] - p[0], point[1] - p[1]) < 6))) continue
       if (campus.pitches.some(({ footprint }) => inside(point, footprint) || footprint.some(p => Math.hypot(point[0] - p[0], point[1] - p[1]) < 25))) continue
       if (avenues.some(p => Math.hypot(point[0] - p[0], point[1] - p[1]) < 7)) continue

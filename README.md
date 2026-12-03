@@ -41,6 +41,8 @@ The ground mesh uses the District’s 2022 bare-earth lidar. The published raste
 
 The campus model includes Hanson East and West, Sixth Street, Field House, MSSD, and KDES parking structures. Field House has a parking surface over a recessed garage behind the building. [Gallaudet’s description of the surface lot and underground garage](https://gallaudet.edu/athletics/field-house/) Gallaudet’s parking information and the mapped footprints locate the garages. Garage dimensions, internal layouts, ramps, deck heights, and the building connections are simplified estimates. The model is for orientation and should not be used for parking access, clearance, or accessibility planning.
 
+The KDES upper deck runs along the north side of the school and connects to the hillside stairs. The recessed lower level is a simplified volume. [Google Maps satellite view](https://www.google.com/maps/@38.90935,-76.98955,19z/data=!3m1!1e3) · [Google Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=38.909255,-76.9896359)
+
 ## Credits and licensing
 
 - Campus boundaries, building footprints, streets, paths, and pitches in [src/campus-map.json](src/campus-map.json) come from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under the Open Database License. Coordinates were converted to local metres. The front gate placement and track outline are approximate. [View the OpenStreetMap area](https://www.openstreetmap.org/#map=17/38.9067/-76.9940)

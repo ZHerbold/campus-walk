@@ -14,7 +14,7 @@ export const garages = [
   { id: 'hanson', center: [181, -216], width: 63, length: 69, angle: -0.50, decks: [7.7, diningDeck], entry: 1, plaza: true, approachX: -18, approachLength: 29 },
   { id: 'field-house', center: [146, 211], width: 24, length: 108, angle: -0.72, decks: [-2.2, 1.48], buried: true, portalZ: 27 },
   { id: 'mssd', center: [207, -381], width: 88, length: 23, angle: 0.18, decks: [11.9, 15.1, 18.3], entry: 1 },
-  { id: 'kdes', center: [426, -265], width: 43, length: 36, angle: -0.48, decks: [7.45, 10.55], entry: 1 },
+  { id: 'kdes', center: [399, -256], width: 134, length: 20, angle: 0.42, decks: [5.5, 8.8] },
 ]
 
 const interpolate = (a, b, t) => a + (b - a) * t
@@ -56,6 +56,12 @@ export function gradeAt(x, z) {
     const localX = c * dx - s * dz
     const localZ = s * dx + c * dz
     const edge = Math.max(Math.abs(localX) - garage.width / 2, Math.abs(localZ) - garage.length / 2)
+    if (garage.id === 'kdes') {
+      const surface = garage.decks[1]
+      const blend = Math.max(0, Math.min(1, 1 - edge / 3))
+      ground = interpolate(ground, Math.min(ground, surface - 0.25), blend)
+      continue
+    }
     if (garage.buried) {
       const [lower, surface] = garage.decks
       const gradeWeight = Math.max(0, Math.min(1, 1 - edge / 5))

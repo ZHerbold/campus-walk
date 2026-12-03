@@ -58,6 +58,48 @@ function buildFieldHouseLot(garage, box) {
   }
 }
 
+function buildKdesGarage(garage, box) {
+  const { width, length } = garage
+  const [lower, surface] = garage.decks
+  const halfWidth = width / 2
+  const halfLength = length / 2
+  const stairX = -13
+  const deckColor = '#aaa9a2'
+
+  // The upper lot is visible in Street View. The lower volume is approximate.
+  box(retaining, 0, (lower + surface - 0.32) / 2, 0, width - 0.55, surface - lower - 0.32, length - 0.55)
+  box(deckColor, 0, surface - 0.15, 0, width, 0.30, length)
+  box(concrete, 0, surface + 0.29, halfLength - 0.22, width, 0.58, 0.44)
+  for (const [start, end] of [[-halfWidth, -40], [-33, stairX - 1.65], [stairX + 1.65, halfWidth]]) {
+    box(concrete, (start + end) / 2, surface + 0.29, -halfLength + 0.22, end - start, 0.58, 0.44)
+  }
+  for (let x = -halfWidth + 4; x < halfWidth - 4; x += 2.75) {
+    box(stripe, x, surface + 0.013, halfLength - 2.7, 0.10, 0.026, 5.0)
+    if (Math.abs(x + 36) > 5 && Math.abs(x - stairX) > 4) {
+      box(stripe, x, surface + 0.013, -halfLength + 2.7, 0.10, 0.026, 5.0)
+    }
+  }
+
+  const landingLength = 8
+  const stairRun = 9
+  const stairStart = -halfLength - landingLength
+  const landing = groundAt(...garagePoint(garage, stairX, stairStart - stairRun)) + 0.17
+  box(concrete, stairX, surface - 0.16, -halfLength - landingLength / 2, 3.15, 0.32, landingLength)
+  const steps = Math.max(1, Math.ceil((landing - surface) / 0.17))
+  const tread = stairRun / steps
+  for (let step = 0; step < steps; step++) {
+    const height = surface + (landing - surface) * (step + 1) / steps
+    const z = stairStart - tread * (step + 0.5)
+    box(concrete, stairX, height - 0.2, z, 3.15, 0.4, tread)
+  }
+
+  const approachLength = 11
+  const westGrade = groundAt(...garagePoint(garage, -halfWidth - approachLength, 0)) + 0.15
+  const drop = surface - westGrade
+  box(deckColor, -halfWidth - approachLength / 2, (surface + westGrade) / 2 - 0.1, 0,
+    Math.hypot(approachLength, drop), 0.2, 6.3, 0, Math.atan2(drop, approachLength))
+}
+
 export function addParking(group) {
   for (const garage of garages) {
     const { width, length, decks, angle, entry, plaza } = garage
@@ -74,7 +116,8 @@ export function addParking(group) {
       pieces.get(color).push({ x, y, z, w, h, d, tilt, crossSlope })
     }
 
-    if (garage.buried) buildFieldHouseLot(garage, box)
+    if (garage.id === 'kdes') buildKdesGarage(garage, box)
+    else if (garage.buried) buildFieldHouseLot(garage, box)
     else {
       for (const [index, deck] of decks.entries()) {
         const top = index === decks.length - 1
