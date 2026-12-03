@@ -1,6 +1,6 @@
 # Campus Walk — Gallaudet University
 
-Campus Walk is a six-stop guided 3D tour for prospective students, families, and first-time visitors. It introduces real Gallaudet landmarks in a stylized Polyfork model. This is a student project. For campus directions, use [Gallaudet’s official map](https://gallaudet.edu/wp-content/uploads/2022/01/GU_Campus_Map_8.5x11-FINAL.pdf).
+Campus Walk is a six-stop guided 3D tour for prospective students, families, and first-time visitors. It places six Gallaudet landmarks on a north-up campus layout with mapped footprints, streets, paths, and athletic fields. This is a student project. For campus directions, use [Gallaudet’s official map](https://gallaudet.edu/wp-content/uploads/2022/01/GU_Campus_Map_8.5x11-FINAL.pdf).
 
 [Open the live tour](https://gallaudet-campus-walk.zander-herbold55.chatgpt.site)
 
@@ -8,11 +8,11 @@ Campus Walk is a six-stop guided 3D tour for prospective students, families, and
 
 ## Run locally
 
-Use Node.js 22.12 or newer and npm. Download the free [Polyfork University kit](https://polyfork.dev/kit/university-959b66) as described below, then run these commands from the repository root. Replace the ZIP path with your download’s location.
+Use Node.js 22.12 or newer and npm. Download the free [Polyfork University kit](https://polyfork.dev/kit/university-959b66) as described below for its lighting module, then run these commands from the repository root. Replace the ZIP path with your download’s location.
 
 ```sh
 mkdir -p public/kit/university
-unzip -q "/path/to/kit-university-959b66.zip" '*.mjs' LAYOUT.json kit.json LICENSE.txt -d public/kit/university
+unzip -q "/path/to/kit-university-959b66.zip" 'stage.mjs' '_internal/stage.mjs' 'LICENSE.txt' -d public/kit/university
 npm install
 npm run dev
 ```
@@ -27,14 +27,15 @@ Open the local URL printed by Vite. The setup above enables the 3D scene. You ca
 
 ## Edit the tour
 
-The six stops live in [src/waypoints.json](src/waypoints.json). Edit each stop’s order, title, category, description, camera `position`, `lookAt` target, `kitPart`, photo path, source link, and estimated visit time. Camera coordinates are in metres. If you add or reorder a stop, update the matching legs in [src/scene.js](src/scene.js) and the route expectations in [test/tour.test.js](test/tour.test.js). Check the forward and backward camera paths in the production preview.
+The six stops live in [src/waypoints.json](src/waypoints.json). Edit each stop’s order, title, category, description, camera `position`, `lookAt` target, `kitPart`, photo path, source link, and estimated visit time. Camera coordinates are in metres. If you add or reorder a stop, update the matching camera legs in [src/scene.js](src/scene.js), the mapped landmark checks, and the route expectations in [test/tour.test.js](test/tour.test.js). Check the forward and backward camera paths in the production preview.
 
 ## Credits and licensing
 
-- The [University kit](https://polyfork.dev/kit/university-959b66) uses the Polyfork license. The tour uses its layout and lighting with custom landmark views, a compact field, and duplicated bleachers. The license allows commercial project use and restricts redistributing the raw source as standalone assets. [Polyfork licensing](https://polyfork.dev/licensing)
-- [Oscilloscope Bench Station](https://polyfork.dev/asset/oscilloscope-bench-station-495b09), [Running Track Tile](https://polyfork.dev/asset/a-running-track-tile-daf991), and [Turf Pitch Tile](https://polyfork.dev/asset/turf-pitch-tile-aca1ef) are by Polyfork under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The meshes are unmodified. The app positions, repeats, and rotates them in the scene.
-- Tour facts link to Gallaudet University sources. The stop images were captured from the project’s own 3D scene.
+- Campus boundaries, building footprints, streets, paths, and pitches in [src/campus-map.json](src/campus-map.json) come from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under the Open Database License. Coordinates were converted to local metres. The front gate placement and track outline are approximate. [View the OpenStreetMap area](https://www.openstreetmap.org/#map=17/38.9067/-76.9940)
+- Landmark placement was cross-checked against the [official Gallaudet campus map](https://gallaudet.edu/wp-content/uploads/2022/01/GU_Campus_Map_8.5x11-FINAL.pdf) and [Google Maps](https://www.google.com/maps/@38.9067,-76.9940,17z). The app draws its own map and uses no Google Maps tiles or imagery.
+- [Clock Tower](https://polyfork.dev/asset/clock-tower-752081), [Campus Bench](https://polyfork.dev/asset/campus-bench-0d6036), [Campus Map Board](https://polyfork.dev/asset/campus-map-board-90e067), [Campus Railing Run](https://polyfork.dev/asset/campus-railing-run-2ceb3e), [Bleacher Stand Run](https://polyfork.dev/asset/bleacher-stand-run-1627c2), and [Oak Tree](https://polyfork.dev/asset/oak-tree-50ee7c) meshes are by Polyfork under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The meshes are unmodified. The application adjusts their placement, rotation, and scale.
+- The University kit's stage module is used under the [Polyfork license](https://polyfork.dev/licensing). The stop images come from the project's 3D scene.
 
 ## Testing and limitations
 
-The tour uses elevated camera views for the model’s interior rooms. The scenes are stylized approximations, and the layout should be used for orientation only. If WebGL or the kit fails, visitors can still advance through the images and descriptions. Verified the live site while signed out in desktop Chrome on macOS and in an emulated iPhone 14 viewport with touch. Local testing also covered the animated loop, backward navigation, and repeated input during a transition. Physical phone testing is pending.
+The tour uses elevated exterior views. Building heights, façades, roofs, landscaping, and props are illustrative. The overview connects the stops in tour order. For pedestrian directions, use the official map or Google Maps. If WebGL or the kit fails, visitors can still advance through the images and descriptions. Verified the live site while signed out in desktop Chrome on macOS and in an emulated iPhone 14 viewport with touch. Local testing also covered the animated loop, backward navigation, and repeated input during a transition. Physical phone testing is pending.

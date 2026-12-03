@@ -8,14 +8,14 @@ Build a six-stop guided 3D introduction to Gallaudet University for prospective 
 
 ## Scope
 
-Use Vite, three.js, and the free Polyfork University kit in a static site. Support desktop and mobile browsers, touch and keyboard navigation, and a text tour if 3D is unavailable. The layout is a stylized student interpretation. Link to Gallaudet’s official map for directions. Visitor accounts, live data, and free roaming are out of scope.
+Use Vite, three.js, and the free Polyfork University kit in a static site. Support desktop and mobile browsers, touch and keyboard navigation, and a text tour if 3D is unavailable. Use mapped geography with illustrative building elevations and low-poly props. Link to Gallaudet’s official map for directions. Visitor accounts, live data, and free roaming are out of scope.
 
 ## Milestones
 
 | Target | Milestone | Acceptance check |
 | --- | --- | --- |
 | Dec 1 | M1 Setup | Free Polyfork MCP account confirmed, kit downloaded, local development server opens |
-| Dec 1 | M2 Campus | University kit, golden lighting, science prop, and compact field render smoothly |
+| Dec 1 | M2 Campus | Mapped campus, selected Polyfork assets, golden lighting, and the field render smoothly |
 | Dec 2 | M3 Waypoints | Six stops appear in order, paths clear scene geometry, and the last stop returns to the gate |
 | Dec 2 | M4 Tour UI | Visitors finish the loop by touch or keyboard with readable progress, images, and descriptions |
 | Dec 3 | M5 Ship | Public repository and signed-out live URL work, README reproduces the setup, and desktop and phone checks are recorded |
@@ -24,16 +24,18 @@ Use Vite, three.js, and the free Polyfork University kit in a static site. Suppo
 
 | Order | Stop | Polyfork assets |
 | --- | --- | --- |
-| 1 | Florida Avenue Front Gate | Main Gate arch and Campus Map Board |
-| 2 | Chapel Hall and Tower Clock | Clock Tower |
-| 3 | University Library | Library Book Stack and Reading Table |
-| 4 | Hall Memorial Building Science Labs | Computer Bench and Oscilloscope Bench Station |
-| 5 | Ely Center | Union Stage and Lounge Sofa |
-| 6 | Hotchkiss Field and Berg Track | Bleacher Stand Run, Turf Pitch Tile, and Running Track Tile |
+| 1 | Florida Avenue Front Gate | Campus Railing Run and custom gate piers |
+| 2 | Chapel Hall and Tower Clock | Clock Tower and an illustrative gabled roof |
+| 3 | University Library | Campus Bench around the mapped JSAC exterior |
+| 4 | Hall Memorial Building Science Labs | Campus Map Board at the mapped Hall Memorial exterior |
+| 5 | Ely Center | Campus Bench near the mapped Ely Center |
+| 6 | Hotchkiss Field and Berg Track | Bleacher Stand Run and custom track around the mapped field |
+
+Oak Tree meshes dress the mapped grounds. OpenStreetMap supplies the campus boundary, footprints, streets, paths, and fields. The official campus map and Google Maps serve as visual references.
 
 ## Risks
 
-- Keep the published layout and use the existing models where they fit. Record missing assets and request them through Polyfork with approval.
+- Keep mapped footprints and road geometry. Use inexpensive props where they fit. Record missing assets and request them through Polyfork with approval.
 - Lower resolution and shadow cost if the scene runs slowly on phones. Use original models if the free remix allowance runs low.
 - Keep credentials and the kit ZIP out of Git and the deploy. Include only assets used by the application in the runtime.
 - Verify the library location and link to the university’s hours page instead of copying a schedule.
@@ -44,3 +46,4 @@ Use Vite, three.js, and the free Polyfork University kit in a static site. Suppo
 - Dec 1 · Built the tour using the kit’s published layout, elevated camera views for indoor stops, and locally captured images. Passed desktop Chrome and emulated touch checks.
 - Dec 1 · Selected Sites for static hosting because Netlify required an account claim for a durable URL. Physical phone verification is pending.
 - Dec 1 · Published the public GitHub repository and Sites deployment. Built from a clean GitHub clone using the README and verified the signed-out live tour in desktop Chrome and an emulated phone browser.
+- Dec 2 · Rebuilt the scene from mapped geography, added a north-up overview, and selected six Polyfork props. Reframed all six stops around their actual landmark locations.

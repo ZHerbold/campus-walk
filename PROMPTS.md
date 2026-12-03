@@ -29,3 +29,13 @@
 **Kept / changed:** Kept the free University scene. Added lab and athletics props, elevated camera views, and six stop images. Used Sites for the public deployment because Netlify required an account claim.
 
 **Verification note:** Published the GitHub repository and the live tour. A clean clone built successfully. The signed-out desktop and emulated phone checks passed.
+
+## 2026-12-02 23:26 EST · Codex
+
+**Prompt:** Can you build the campus according to the actual map of Gallaudet? I want you to pull the appropiate parts and you should also use Google maps to see where things lies.
+
+**MCP calls:** Polyfork `get_kit` and `search_assets`. Sites `get_site`, `create_source_repository_write_credential`, `save_site_version`, and `deploy_site_version`.
+
+**Result:** Rebuilt the six-stop tour from open campus map geometry, using Gallaudet’s official map and Google Maps to check the layout. Added a north-up overview and captured a new image for each stop.
+
+**Kept / changed:** Kept the six stop descriptions, controls, illustrated fallback, and Polyfork lighting. Replaced the generic kit layout with mapped footprints and paths. Pulled six appropriate low-poly props and removed the unused lab and field tiles.

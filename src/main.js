@@ -1,4 +1,5 @@
 import stops from './waypoints.json'
+import { drawOverview } from './overview.js'
 import { nextStop } from './tour.js'
 import './style.css'
 
@@ -25,6 +26,7 @@ for (const stop of stops) {
 
 function showStop() {
   const stop = stops[current]
+  drawOverview(byId('overview-map'), stops, current)
   byId('count').textContent = `${String(stop.order).padStart(2, '0')} / 06`
   byId('category').textContent = stop.category
   byId('stop-title').textContent = stop.title

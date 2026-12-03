@@ -1,0 +1,58 @@
+import campus from './campus-map.json'
+
+export function drawOverview(canvas, stops, active) {
+  const context = canvas.getContext('2d')
+  if (!context) return
+  const { width, height } = canvas
+  const left = -400
+  const top = -610
+  const scale = (width - 20) / 980
+  const point = ([x, z]) => [(x - left) * scale + 10, (z - top) * scale + 10]
+
+  function path(points, fill, stroke, lineWidth = 1) {
+    context.beginPath()
+    for (const coordinate of points) context.lineTo(...point(coordinate))
+    if (fill) {
+      context.closePath()
+      context.fillStyle = fill
+      context.fill()
+    }
+    if (stroke) {
+      context.strokeStyle = stroke
+      context.lineWidth = lineWidth
+      context.stroke()
+    }
+  }
+
+  context.fillStyle = '#e9e5d8'
+  context.fillRect(0, 0, width, height)
+  path(campus.boundary, '#c4cbaa', '#91a17f', 1.4)
+  for (const road of campus.paths) {
+    path(road.points, null, road.walk ? '#e9e3ce' : '#a7a297', road.walk ? 0.7 : 1.4)
+  }
+  for (const { footprint, style } of campus.buildings) {
+    path(footprint, style === 'historic' ? '#927666' : '#7c8277')
+  }
+  for (const { footprint } of campus.pitches) path(footprint, '#73936d')
+
+  const targets = stops.map(({ lookAt: [x, , z] }) => [x, z])
+  const route = [...targets, targets[0]]
+  context.setLineDash([4, 4])
+  path(route, null, '#243e43', 1.4)
+  context.setLineDash([])
+  targets.forEach((coordinate, index) => {
+    const [x, y] = point(coordinate)
+    context.beginPath()
+    context.arc(x, y, index === active ? 9 : 6.5, 0, Math.PI * 2)
+    context.fillStyle = index === active ? '#e8b66f' : '#243e43'
+    context.fill()
+    context.fillStyle = index === active ? '#142c34' : '#fff8e9'
+    context.textAlign = 'center'
+    context.textBaseline = 'middle'
+    context.font = 'bold 9px system-ui'
+    context.fillText(String(index + 1), x, y)
+  })
+  context.fillStyle = '#243e43'
+  context.font = 'bold 12px system-ui'
+  context.fillText('↑ N', width - 22, 17)
+}

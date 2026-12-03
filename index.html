@@ -11,7 +11,7 @@
 <body>
   <header class="masthead">
     <div class="identity"><span class="seal" aria-hidden="true">CW</span><div><h1>Campus Walk</h1><p>Gallaudet University · Washington, D.C.</p></div></div>
-    <a class="map-link" href="https://gallaudet.edu/wp-content/uploads/2022/01/GU_Campus_Map_8.5x11-FINAL.pdf">Official campus map</a>
+    <nav class="map-links" aria-label="Campus map references"><a class="map-link" href="https://www.google.com/maps/@38.9067,-76.9940,17z">Google Maps</a><a class="map-link" href="https://gallaudet.edu/wp-content/uploads/2022/01/GU_Campus_Map_8.5x11-FINAL.pdf">Official campus map</a></nav>
   </header>
 
   <main>
@@ -19,6 +19,11 @@
       <div id="scene-image" aria-hidden="true"></div>
       <canvas id="campus" hidden aria-hidden="true"></canvas>
       <span id="marker" hidden aria-hidden="true"></span>
+      <details class="overview" open>
+        <summary>Campus overview</summary>
+        <canvas id="overview-map" width="224" height="228" aria-label="North-up campus map with the six numbered tour stops"></canvas>
+        <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+      </details>
       <p id="scene-status" role="status">Loading the 3D campus…</p>
     </section>
 
@@ -39,7 +44,7 @@
         <button type="button" id="back">Back</button>
         <button type="button" id="next">Next stop</button>
       </nav>
-      <p class="credit">Student project · Stylized campus model</p>
+      <p class="credit">Student project · Mapped layout, illustrative buildings</p>
     </aside>
   </main>
   <noscript>This tour needs JavaScript.</noscript>
