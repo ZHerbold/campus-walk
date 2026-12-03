@@ -4,7 +4,7 @@ Due December 3, 2026.
 
 ## Goal and audience
 
-Build a six-stop guided 3D introduction to Gallaudet University for prospective students, families, and first-time visitors. Help visitors recognize the campus entrance and landmarks connected to its history, academics, student life, and athletics.
+Build a 13-stop guided 3D introduction to Gallaudet University for prospective students, families, and first-time visitors. Help visitors recognize the campus entrance and landmarks connected to its history, academics, student life, and athletics.
 
 ## Scope
 
@@ -16,7 +16,7 @@ Use Vite, three.js, and the free Polyfork University kit in a static site. Suppo
 | --- | --- | --- |
 | Dec 1 | M1 Setup | Free Polyfork MCP account confirmed, kit downloaded, local development server opens |
 | Dec 1 | M2 Campus | Mapped campus, selected Polyfork assets, golden lighting, and the field render smoothly |
-| Dec 2 | M3 Waypoints | Six stops appear in order, paths clear scene geometry, and the last stop returns to the gate |
+| Dec 2 | M3 Waypoints | Stops appear in order, paths clear scene geometry, and the last stop returns to the gate |
 | Dec 2 | M4 Tour UI | Visitors finish the loop by touch or keyboard with readable progress, images, and descriptions |
 | Dec 3 | M5 Ship | Public repository and signed-out live URL work, README reproduces the setup, and desktop and phone checks are recorded |
 
@@ -28,8 +28,11 @@ Use Vite, three.js, and the free Polyfork University kit in a static site. Suppo
 | 2 | Chapel Hall and Tower Clock | Clock Tower and an illustrative gabled roof |
 | 3 | University Library | Campus Bench around the mapped JSAC exterior |
 | 4 | Hall Memorial Building Science Labs | Campus Map Board at the mapped Hall Memorial exterior |
-| 5 | Ely Center | Campus Bench near the mapped Ely Center |
-| 6 | Hotchkiss Field and Berg Track | Bleacher Stand Run and custom track around the mapped field |
+| 5–7 | LLRH6, Ballard West, and Ballard North | Mapped residence hall exteriors with campus benches |
+| 8–9 | MSSD and KDES | Mapped school exteriors with campus trees |
+| 10–11 | Carlin Hall and Clerc Hall | Mapped residence hall exteriors with campus benches |
+| 12 | Ely Center | Campus Bench near the mapped Ely Center |
+| 13 | Hotchkiss Field and Berg Track | Bleacher Stand Run and custom track around the mapped field |
 
 Oak Tree meshes dress the mapped grounds. OpenStreetMap supplies the campus boundary, footprints, streets, paths, and fields. The official campus map and Google Maps serve as visual references.
 
@@ -48,3 +51,4 @@ Oak Tree meshes dress the mapped grounds. OpenStreetMap supplies the campus boun
 - Dec 1 · Published the public GitHub repository and Sites deployment. Built from a clean GitHub clone using the README and verified the signed-out live tour in desktop Chrome and an emulated phone browser.
 - Dec 2 · Rebuilt the scene from mapped geography, added a north-up overview, and selected six Polyfork props. Reframed all six stops around their actual landmark locations.
 - Dec 2 · Added measured terrain from DC GIS, updated all six camera views, and modeled the north residence rise, Hanson Plaza’s upper dining approach and lower deck, and the Sixth Street, Field House, MSSD, and KDES garages. Added optional detail views and refreshed the illustrated fallback.
+- Dec 3 · Expanded the guided tour from six to 13 stops. Added the five residence halls listed for 2026–27 housing, MSSD, and KDES. Refreshed building heights, camera paths, progress, and illustrated fallbacks.

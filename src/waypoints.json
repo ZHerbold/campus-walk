@@ -4,7 +4,7 @@
     "order": 1,
     "title": "Florida Avenue Front Gate",
     "category": "Arrival",
-    "description": "Start at Gallaudet’s historic front gate on Florida Avenue NE in Washington, D.C. From here, the tour heads to the Tower Clock, the library, the science labs, the Ely Center, and the athletics fields.",
+    "description": "Start at Gallaudet’s historic front gate on Florida Avenue NE in Washington, D.C. The tour visits historic landmarks, student housing, the Clerc Center’s two demonstration schools, and the athletics grounds.",
     "position": [
       -86,
       12,
@@ -88,8 +88,162 @@
     "sourceUrl": "https://visit.gallaudet.edu/science-labs/"
   },
   {
-    "id": "ely-center",
+    "id": "llrh6",
     "order": 5,
+    "title": "Living and Learning Residence Hall 6",
+    "category": "Residence hall",
+    "description": "Opened in 2012, LLRH6 was Gallaudet’s first residence hall built using DeafSpace design principles. Its shared kitchens and collaboration rooms support everyday student life.",
+    "position": [
+      -61,
+      32,
+      -53
+    ],
+    "lookAt": [
+      -4,
+      9,
+      -96
+    ],
+    "kitPart": "campus-bench",
+    "photo": "/stops/llrh6.jpg",
+    "durationSec": 45,
+    "sourceLabel": "Explore LLRH6",
+    "sourceUrl": "https://gallaudet.edu/residence-life-housing/university-residence-halls/living-and-learning-residence-hall-6/"
+  },
+  {
+    "id": "ballard-west",
+    "order": 6,
+    "title": "Ballard West",
+    "category": "Residence hall",
+    "description": "Ballard West and its twin, Ballard North, opened in 1965. Ballard West sits on the rise above Lincoln Circle and has a central atrium and open stairwell.",
+    "position": [
+      33,
+      32,
+      -202
+    ],
+    "lookAt": [
+      96,
+      7,
+      -233
+    ],
+    "kitPart": "campus-bench",
+    "photo": "/stops/ballard-west.jpg",
+    "durationSec": 45,
+    "sourceLabel": "Explore the Ballard complex",
+    "sourceUrl": "https://gallaudet.edu/residence-life-housing/university-residence-halls/"
+  },
+  {
+    "id": "ballard-north",
+    "order": 7,
+    "title": "Ballard North",
+    "category": "Residence hall",
+    "description": "Originally Cogswell Hall, this four-story residence hall is part of the Ballard Residential Complex. It is named with Ballard West for Melville Ballard, Gallaudet College’s first undergraduate degree recipient.",
+    "position": [
+      107,
+      30,
+      -350
+    ],
+    "lookAt": [
+      147,
+      7,
+      -287
+    ],
+    "kitPart": "campus-bench",
+    "photo": "/stops/ballard-north.jpg",
+    "durationSec": 45,
+    "sourceLabel": "Explore the Ballard complex",
+    "sourceUrl": "https://gallaudet.edu/residence-life-housing/university-residence-halls/"
+  },
+  {
+    "id": "mssd",
+    "order": 8,
+    "title": "Model Secondary School for the Deaf (MSSD)",
+    "category": "Clerc Center demonstration school",
+    "description": "MSSD is a bilingual high school for deaf and hard of hearing students in grades 9–12. It offers academics, arts, athletics, and a residential program on the Gallaudet campus.",
+    "position": [
+      259,
+      64,
+      -488
+    ],
+    "lookAt": [
+      324,
+      6,
+      -369
+    ],
+    "kitPart": "oak-tree-50ee7c",
+    "photo": "/stops/mssd.jpg",
+    "durationSec": 45,
+    "sourceLabel": "Explore MSSD",
+    "sourceUrl": "https://mssd.gallaudet.edu/"
+  },
+  {
+    "id": "kdes",
+    "order": 9,
+    "title": "Kendall Demonstration Elementary School (KDES)",
+    "category": "Clerc Center demonstration school",
+    "description": "KDES is a day school for deaf and hard of hearing children from birth through eighth grade. It offers early language support and bilingual education.",
+    "position": [
+      529,
+      57,
+      -332
+    ],
+    "lookAt": [
+      433,
+      7,
+      -214
+    ],
+    "kitPart": "oak-tree-50ee7c",
+    "photo": "/stops/kdes.jpg",
+    "durationSec": 45,
+    "sourceLabel": "Explore KDES",
+    "sourceUrl": "https://kdes.gallaudet.edu/"
+  },
+  {
+    "id": "carlin-hall",
+    "order": 10,
+    "title": "Carlin Hall",
+    "category": "Residence hall",
+    "description": "Carlin is Gallaudet’s largest residence hall. Built in 1979 and renovated in 2026, it is named for John Carlin, a Deaf artist and writer.",
+    "position": [
+      302,
+      33,
+      -289
+    ],
+    "lookAt": [
+      257,
+      15,
+      -213
+    ],
+    "kitPart": "campus-bench",
+    "photo": "/stops/carlin-hall.jpg",
+    "durationSec": 45,
+    "sourceLabel": "Read about the Carlin renovation",
+    "sourceUrl": "https://gallaudet.edu/campus-design-facilities/campus-design-and-planning/capital-projects-and-construction-updates-for-the-start-of-the-2026-27-academic-year/"
+  },
+  {
+    "id": "clerc-hall",
+    "order": 11,
+    "title": "Clerc Hall",
+    "category": "Residence hall",
+    "description": "Clerc Hall was Gallaudet’s first co-ed residence hall. Its suites include shared living and study space. The building honors Laurent Clerc, a pioneer of Deaf education in the United States.",
+    "position": [
+      271,
+      38,
+      -108
+    ],
+    "lookAt": [
+      219,
+      17,
+      -165
+    ],
+    "kitPart": "campus-bench",
+    "photo": "/stops/clerc-hall.jpg",
+    "durationSec": 45,
+    "sourceLabel": "Explore the residence halls",
+    "sourceUrl": "https://gallaudet.edu/residence-life-housing/university-residence-halls/"
+  },
+  {
+    "id": "ely-center",
+    "order": 12,
     "title": "Ely Center",
     "category": "Student life",
     "description": "The second floor of Ely Center houses Gallaudet’s DeafSpace gaming arena. It gives the campus community a place to play together and supports the university’s varsity esports program.",
@@ -111,7 +265,7 @@
   },
   {
     "id": "hotchkiss-field",
-    "order": 6,
+    "order": 13,
     "title": "Hotchkiss Field and Berg Track",
     "category": "Athletics",
     "description": "Hotchkiss Field and Berg Track are part of Gallaudet’s athletics grounds. The grounds host Bison sports and intramurals, including student-run flag football and Ultimate Frisbee.",

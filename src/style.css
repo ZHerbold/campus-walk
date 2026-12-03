@@ -19,7 +19,7 @@ canvas{display:block}
 .guide{padding:clamp(24px,3vw,40px);align-self:start}
 .guide-top{display:flex;justify-content:space-between;align-items:center;color:#394f4c;font-weight:700;font-size:.88rem}
 #count{font-variant-numeric:tabular-nums}
-#route{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:5px;padding:0;margin:12px 0 31px}
+#route{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:0;margin:12px 0 31px}
 #route li{height:4px;background:#cecbbf;border-radius:4px}
 #route .visited{background:#857248}
 #route [aria-current]{background:#224d52}

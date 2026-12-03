@@ -1,15 +1,7 @@
 import * as THREE from 'three'
 import { buildMappedCampus } from './campus.js'
 import { gradeAt } from './terrain.js'
-
-const via = [
-  [[-79, 32, 215], [-108, 37, 191]],
-  [[-100, 62, 108], [-30, 77, 50]],
-  [[38, 70, -13], [19, 71, -51]],
-  [[18, 71, -19], [-15, 70, 78]],
-  [[17, 58, 174], [88, 74, 144]],
-  [[117, 75, 231], [32, 54, 280], [-48, 32, 272]],
-]
+import { cameraLeg } from './tour.js'
 
 export async function createCampus(canvas, marker, stops) {
   const stageModule = '/kit/university/stage.mjs'
@@ -97,12 +89,7 @@ export async function createCampus(canvas, marker, stops) {
           arrive(to)
           return
         }
-        const forward = to === (from + 1) % stops.length
-        const route = via[forward ? from : to]
-        const middle = forward ? route : route.toReversed()
-        const path = new THREE.CatmullRomCurve3([
-          vector(stops[from].position), ...middle.map(vector), vector(stops[to].position),
-        ])
+        const path = new THREE.CatmullRomCurve3(cameraLeg(stops[from], stops[to]).map(vector))
         const startView = new THREE.Quaternion()
         const endView = new THREE.Quaternion()
         const pose = camera.clone()

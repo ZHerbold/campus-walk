@@ -8,6 +8,8 @@ const palettes = {
   historic: ['#9a6250', '#505a56', '#dbc3a2'],
   student: ['#c5a992', '#8e8176', '#416065'],
   academic: ['#b9a395', '#827c75', '#426774'],
+  residence: ['#a57565', '#747876', '#44616a'],
+  school: ['#c2ac91', '#727d7d', '#52747c'],
   standard: ['#beb2a1', '#8a8980', '#5b7474'],
 }
 
@@ -96,7 +98,7 @@ function addBuildings(group) {
         const length = Math.hypot(dx, dz)
         if (length < 4.6) continue
         const columns = Math.floor(length / 4.1)
-        const floors = Math.max(1, Math.round(height / 3.7))
+        const floors = building.floors ?? Math.max(1, Math.round(height / 3.7))
         for (let col = 0; col < columns; col++) {
           for (let floor = 0; floor < floors; floor++) {
             const along = (col + 0.5) / columns

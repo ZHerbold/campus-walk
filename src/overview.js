@@ -51,19 +51,22 @@ export function drawOverview(canvas, stops, active, detail) {
     context.font = 'bold 7px system-ui'
     context.fillText('P', x, y)
   }
-  targets.forEach((coordinate, index) => {
-    const current = index === active && !detail
-    const [x, y] = point(coordinate)
+  const markStop = (index, current) => {
+    const [x, y] = point(targets[index])
     context.beginPath()
-    context.arc(x, y, current ? 9 : 6.5, 0, Math.PI * 2)
+    context.arc(x, y, current ? 9 : 5.5, 0, Math.PI * 2)
     context.fillStyle = current ? '#e8b66f' : '#243e43'
     context.fill()
     context.fillStyle = current ? '#142c34' : '#fff8e9'
     context.textAlign = 'center'
     context.textBaseline = 'middle'
-    context.font = 'bold 9px system-ui'
+    context.font = current ? 'bold 9px system-ui' : 'bold 7px system-ui'
     context.fillText(String(index + 1), x, y)
-  })
+  }
+  for (let index = 0; index < targets.length; index++) {
+    if (index !== active || detail) markStop(index, false)
+  }
+  if (!detail) markStop(active, true)
   context.fillStyle = '#243e43'
   context.font = 'bold 12px system-ui'
   context.fillText('↑ N', width - 22, 17)

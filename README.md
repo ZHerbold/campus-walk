@@ -1,6 +1,6 @@
 # Campus Walk — Gallaudet University
 
-Campus Walk is a six-stop guided 3D tour for prospective students, families, and first-time visitors. It places six Gallaudet landmarks on a north-up campus layout with mapped footprints, streets, paths, athletic fields, and lidar terrain. Use **Terrain and parking** for the raised north residences, Hanson Plaza and its upper dining approach, and the parking structures. This is a student project. For campus directions, use [Gallaudet’s official map](https://gallaudet.edu/wp-content/uploads/2022/01/GU_Campus_Map_8.5x11-FINAL.pdf).
+Campus Walk is a 13-stop guided 3D tour for prospective students, families, and first-time visitors. It places campus landmarks on a north-up campus layout with mapped footprints, streets, paths, athletic fields, and lidar terrain. Use **Terrain and parking** for the raised north residences, Hanson Plaza and its upper dining approach, and the parking structures. This is a student project. For campus directions, use [Gallaudet’s official map](https://gallaudet.edu/wp-content/uploads/2022/01/GU_Campus_Map_8.5x11-FINAL.pdf).
 
 [Open the live tour](https://gallaudet-campus-walk.zander-herbold55.chatgpt.site)
 
@@ -25,9 +25,15 @@ Open the local URL printed by Vite. The setup above enables the 3D scene. You ca
 2. For Codex asset discovery, connect the MCP server with `codex mcp add polyfork --url https://polyfork.dev/mcp/account` and `codex mcp login polyfork`. Run `who_am_i` to confirm the connection.
 3. If you use a key for a local API download, copy `.env.example` to `.env` and fill in `POLYFORK_KEY`. The browser needs neither a key nor a Polyfork account. Keep the raw ZIP and extracted kit source out of Git.
 
+## Housing and schools
+
+The five residence hall stops follow Gallaudet’s 2026–27 housing listing. Benson Hall remains visible on the map and is closed for renovation during that academic year. The school stops use the main exterior footprints for the Model Secondary School for the Deaf (MSSD) and Kendall Demonstration Elementary School (KDES).
+
+[Gallaudet housing listing](https://gallaudet.edu/residence-life-housing/room-rates-for-on-campus-housing/) · [Clerc Center demonstration schools](https://clerccenter.gallaudet.edu/demonstration-schools/)
+
 ## Edit the tour
 
-The six stops live in [src/waypoints.json](src/waypoints.json). Edit each stop’s order, title, category, description, camera `position`, `lookAt` target, `kitPart`, photo path, source link, and estimated visit time. Camera coordinates are in metres. If you add or reorder a stop, update the matching camera legs in [src/scene.js](src/scene.js), the mapped landmark checks, and the route expectations in [test/tour.test.js](test/tour.test.js). Check the forward and backward camera paths in the production preview.
+The stops live in [src/waypoints.json](src/waypoints.json). Edit each stop’s order, title, category, description, camera `position`, `lookAt` target, `kitPart`, photo path, source link, and estimated visit time. Camera coordinates are in metres. If you add or reorder a stop, update the mapped landmark checks and the route expectations in [test/tour.test.js](test/tour.test.js). New legs use a generated flyover. To specify turns for a particular leg, update [src/tour.js](src/tour.js). Check the forward and backward camera paths in the production preview.
 
 ## Elevation and garage modeling
 

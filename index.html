@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A six-stop guided 3D tour of Gallaudet University.">
+  <meta name="description" content="A guided 3D tour of Gallaudet University, its residence halls, and the Clerc Center demonstration schools.">
   <meta name="theme-color" content="#142c34">
   <title>Campus Walk | Gallaudet University</title>
   <script type="importmap">{"imports":{"three":"/vendor/three.module.js","three/addons/":"/vendor/addons/"}}</script>
@@ -21,7 +21,7 @@
       <span id="marker" hidden aria-hidden="true"></span>
       <details class="overview" open>
         <summary>Campus overview</summary>
-        <canvas id="overview-map" width="224" height="228" aria-label="North-up campus map with the six numbered tour stops"></canvas>
+        <canvas id="overview-map" width="224" height="228" aria-label="North-up campus map with numbered tour stops"></canvas>
         <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
       </details>
       <p id="scene-status" role="status">Loading the 3D campus…</p>
@@ -30,7 +30,7 @@
     <aside class="guide" aria-label="Tour guide">
       <div class="guide-top">
         <span>Guided tour</span>
-        <span id="count">01 / 06</span>
+        <span id="count"></span>
       </div>
       <ol id="route" aria-label="Tour stops"></ol>
       <article aria-live="polite" aria-atomic="true">

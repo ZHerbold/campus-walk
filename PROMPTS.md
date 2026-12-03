@@ -49,3 +49,13 @@
 **Result:** Used DC GIS lidar to model ground elevations, checked campus landmarks against Gallaudet references and Google Street View, and added separate structures for parking decks and the raised dining approach.
 
 **Kept / changed:** Kept the six-stop guide and updated its scenery and fallback images. Added terrain and parking views for the northern residence halls, Hanson Plaza and its upper dining approach, Sixth Street, Field House, MSSD, and KDES. Exterior garage details and deck dimensions are approximations.
+
+## 2026-12-03 00:11 EST · Codex
+
+**Prompt:** Lets add more stops, lets include the current dorms and MSSD and KDES.
+
+**MCP calls:** Sites `get_site`, `create_source_repository_write_credential`, `save_site_version`, and `deploy_site_version`.
+
+**Result:** Expanded the route to 13 stops using Gallaudet’s 2026–27 housing list and the schools’ official information. Added new camera views and illustrated fallbacks.
+
+**Kept / changed:** Kept the six original landmarks and the return from Hotchkiss Field to the gate. Added LLRH6, Ballard West, Ballard North, Carlin Hall, Clerc Hall, MSSD, and KDES. Benson Hall remains in the scene during its renovation.

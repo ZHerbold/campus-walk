@@ -35,7 +35,7 @@ function showStop() {
   const stop = detail || stops[current]
   const image = detail ? `/stops/detail-${detail.id}.jpg` : stop.photo
   drawOverview(byId('overview-map'), stops, current, detail)
-  byId('count').textContent = detail ? 'Campus details' : `${String(stop.order).padStart(2, '0')} / 06`
+  byId('count').textContent = detail ? 'Campus details' : `${String(stop.order).padStart(2, '0')} / ${String(stops.length).padStart(2, '0')}`
   byId('category').textContent = stop.category
   byId('stop-title').textContent = stop.title
   byId('description').textContent = stop.description
