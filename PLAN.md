@@ -4,7 +4,7 @@ Due December 3, 2026.
 
 ## Goal and audience
 
-Build a 13-stop guided 3D introduction to Gallaudet University for prospective students, families, and first-time visitors. Help visitors recognize the campus entrance and landmarks connected to its history, academics, student life, and athletics.
+Build a 20-stop guided 3D introduction to Gallaudet University for prospective students, families, and first-time visitors. Help visitors recognize the campus entrance and landmarks connected to its history, academics, student life, and athletics.
 
 ## Scope
 
@@ -24,15 +24,11 @@ Use Vite, three.js, and the free Polyfork University kit in a static site. Suppo
 
 | Order | Stop | Polyfork assets |
 | --- | --- | --- |
-| 1 | Florida Avenue Front Gate | Campus Railing Run and custom gate piers |
-| 2 | Chapel Hall and Tower Clock | Clock Tower and an illustrative gabled roof |
-| 3 | University Library | Campus Bench around the mapped JSAC exterior |
-| 4 | Hall Memorial Building Science Labs | Campus Map Board at the mapped Hall Memorial exterior |
-| 5–7 | LLRH6, Ballard West, and Ballard North | Mapped residence hall exteriors with campus benches |
-| 8–9 | MSSD and KDES | Mapped school exteriors with campus trees |
-| 10–11 | Carlin Hall and Clerc Hall | Mapped residence hall exteriors with campus benches |
-| 12 | Ely Center | Campus Bench near the mapped Ely Center |
-| 13 | Hotchkiss Field and Berg Track | Bleacher Stand Run and custom track around the mapped field |
+| 1–5 | Front Gate, Sixth Street Garage, Chapel Hall, University Library, and Hall Memorial Science Labs | Campus railings, Clock Tower, Campus Bench, and Campus Map Board |
+| 6–9 | LLRH6, Ballard West, North Residence Halls overview, and Ballard North | Mapped residence hall exteriors with campus trees and benches |
+| 10–13 | MSSD Garage, MSSD, KDES, and KDES Garage | Mapped schools and simplified parking decks |
+| 14–17 | Carlin Hall, Upper Dining Plaza, Hanson Plaza, and Clerc Hall | Mapped residence halls, upper dining terrace, and lower garage approach |
+| 18–20 | Ely Center, Field House Garage, and Hotchkiss Field and Berg Track | Campus Bench, surface lot over the recessed garage, and Bleacher Stand Run |
 
 Oak Tree meshes dress the mapped grounds. OpenStreetMap supplies the campus boundary, footprints, streets, paths, and fields. The official campus map and Google Maps serve as visual references.
 
@@ -52,3 +48,4 @@ Oak Tree meshes dress the mapped grounds. OpenStreetMap supplies the campus boun
 - Dec 2 · Rebuilt the scene from mapped geography, added a north-up overview, and selected six Polyfork props. Reframed all six stops around their actual landmark locations.
 - Dec 2 · Added measured terrain from DC GIS, updated all six camera views, and modeled the north residence rise, Hanson Plaza’s upper dining approach and lower deck, and the Sixth Street, Field House, MSSD, and KDES garages. Added optional detail views and refreshed the illustrated fallback.
 - Dec 3 · Expanded the guided tour from six to 13 stops. Added the five residence halls listed for 2026–27 housing, MSSD, and KDES. Refreshed building heights, camera paths, progress, and illustrated fallbacks.
+- Dec 3 · Included all seven terrain and parking viewpoints in the 20-stop route. Replaced the exposed Field House deck with a low-profile surface lot and an underground level.

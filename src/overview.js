@@ -1,7 +1,6 @@
 import campus from './campus-map.json'
-import { garages } from './terrain.js'
 
-export function drawOverview(canvas, stops, active, detail) {
+export function drawOverview(canvas, stops, active) {
   const context = canvas.getContext('2d')
   if (!context) return
   const { width, height } = canvas
@@ -41,16 +40,6 @@ export function drawOverview(canvas, stops, active, detail) {
   context.setLineDash([4, 4])
   path(route, null, '#243e43', 1.4)
   context.setLineDash([])
-  for (const garage of garages) {
-    const [x, y] = point(garage.center)
-    context.fillStyle = detail?.id === garage.id ? '#e8b66f' : '#57677f'
-    context.fillRect(x - 4, y - 4, 8, 8)
-    context.fillStyle = detail?.id === garage.id ? '#142c34' : 'white'
-    context.textAlign = 'center'
-    context.textBaseline = 'middle'
-    context.font = 'bold 7px system-ui'
-    context.fillText('P', x, y)
-  }
   const markStop = (index, current) => {
     const [x, y] = point(targets[index])
     context.beginPath()
@@ -61,12 +50,16 @@ export function drawOverview(canvas, stops, active, detail) {
     context.textAlign = 'center'
     context.textBaseline = 'middle'
     context.font = current ? 'bold 9px system-ui' : 'bold 7px system-ui'
-    context.fillText(String(index + 1), x, y)
+    if (current || targets.every((target, other) => {
+      if (other >= index) return true
+      const [a, b] = point(target)
+      return Math.hypot(a - x, b - y) >= 12
+    })) context.fillText(String(index + 1), x, y)
   }
   for (let index = 0; index < targets.length; index++) {
-    if (index !== active || detail) markStop(index, false)
+    if (index !== active) markStop(index, false)
   }
-  if (!detail) markStop(active, true)
+  markStop(active, true)
   context.fillStyle = '#243e43'
   context.font = 'bold 12px system-ui'
   context.fillText('↑ N', width - 22, 17)

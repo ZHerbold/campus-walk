@@ -1,5 +1,4 @@
 import stops from './waypoints.json'
-import { details } from './campus-details.js'
 import { drawOverview } from './overview.js'
 import { nextStop } from './tour.js'
 import './style.css'
@@ -19,8 +18,8 @@ let current = 0
 let moving = false
 let scene
 
-for (const detail of details) {
-  detailPicker.add(new Option(detail.title, detail.id))
+for (const stop of stops.filter(stop => stop.quickLink)) {
+  detailPicker.add(new Option(stop.title, stop.id))
 }
 
 for (const stop of stops) {
@@ -31,11 +30,11 @@ for (const stop of stops) {
 }
 
 function showStop() {
-  const detail = details.find(item => item.id === detailPicker.value)
-  const stop = detail || stops[current]
-  const image = detail ? `/stops/detail-${detail.id}.jpg` : stop.photo
-  drawOverview(byId('overview-map'), stops, current, detail)
-  byId('count').textContent = detail ? 'Campus details' : `${String(stop.order).padStart(2, '0')} / ${String(stops.length).padStart(2, '0')}`
+  const stop = stops[current]
+  const image = stop.photo
+  detailPicker.value = stop.quickLink ? stop.id : ''
+  drawOverview(byId('overview-map'), stops, current)
+  byId('count').textContent = `${String(stop.order).padStart(2, '0')} / ${String(stops.length).padStart(2, '0')}`
   byId('category').textContent = stop.category
   byId('stop-title').textContent = stop.title
   byId('description').textContent = stop.description
@@ -53,16 +52,14 @@ function showStop() {
   })
 }
 
-async function navigate(direction) {
-  const destination = nextStop(current, direction, stops.length)
-  if (moving || destination === current) return
+async function goTo(destination, jump = false) {
+  if (moving || destination < 0 || destination === current) return
   moving = true
-  detailPicker.value = ''
   detailPicker.disabled = true
   back.setAttribute('aria-disabled', 'true')
   next.setAttribute('aria-disabled', 'true')
   try {
-    await scene?.move(current, destination, reducedMotion.matches)
+    await scene?.move(current, destination, jump || reducedMotion.matches)
   } finally {
     current = destination
     moving = false
@@ -70,15 +67,18 @@ async function navigate(direction) {
     back.removeAttribute('aria-disabled')
     next.removeAttribute('aria-disabled')
     showStop()
-    if (direction < 0 && current === 0 && document.activeElement === back) next.focus()
+    if (current === 0 && document.activeElement === back) next.focus()
   }
 }
 
+function navigate(direction) {
+  return goTo(nextStop(current, direction, stops.length))
+}
+
 detailPicker.addEventListener('change', () => {
-  const detail = details.find(item => item.id === detailPicker.value)
-  if (detail) scene?.inspect(detail)
-  else scene?.move(current, current, true)
-  showStop()
+  const destination = stops.findIndex(stop => stop.id === detailPicker.value)
+  if (destination >= 0) goTo(destination, true)
+  else showStop()
 })
 back.addEventListener('click', () => navigate(-1))
 next.addEventListener('click', () => navigate(1))
@@ -102,9 +102,7 @@ showStop()
 try {
   const { createCampus } = await import('./scene.js')
   scene = await createCampus(canvas, marker, stops)
-  const detail = details.find(item => item.id === detailPicker.value)
-  if (detail) scene.inspect(detail)
-  else await scene.move(0, current, true)
+  await scene.move(0, current, true)
   canvas.hidden = false
   status.hidden = true
 } catch (error) {

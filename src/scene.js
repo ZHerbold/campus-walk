@@ -80,10 +80,6 @@ export async function createCampus(canvas, marker, stops) {
     canvas.dataset.scene = 'ready'
 
     return {
-      inspect(detail) {
-        activeStop = -1
-        setCamera(detail)
-      },
       async move(from, to, reducedMotion) {
         if (reducedMotion || from === to || activeStop !== from || lost) {
           arrive(to)

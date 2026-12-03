@@ -22,8 +22,30 @@
     "sourceUrl": "https://gallaudet.edu/wp-content/uploads/2022/01/GU_Campus_Map_8.5x11-FINAL.pdf"
   },
   {
+    "id": "sixth-street",
+    "title": "Sixth Street Garage",
+    "category": "Visitor parking",
+    "description": "The west-side visitor garage is near Sixth Street and Tapscott Street. The model shows its footprint with stacked decks and open concrete bays.",
+    "position": [
+      -310,
+      22,
+      -6
+    ],
+    "lookAt": [
+      -252,
+      3.5,
+      -68
+    ],
+    "sourceLabel": "Gallaudet parking zones",
+    "sourceUrl": "https://gallaudet.edu/public-safety/parking-and-traffic-information/zone-parking-locations-and-restrictions/",
+    "photo": "/stops/detail-sixth-street.jpg",
+    "durationSec": 30,
+    "quickLink": true,
+    "order": 2
+  },
+  {
     "id": "chapel-hall",
-    "order": 2,
+    "order": 3,
     "title": "Chapel Hall and Tower Clock",
     "category": "Campus history",
     "description": "Built in 1870, Chapel Hall once served as a chapel, auditorium, exhibition space, and dining hall. Its Tower Clock remains one of Gallaudet’s most recognizable landmarks.",
@@ -45,7 +67,7 @@
   },
   {
     "id": "library",
-    "order": 3,
+    "order": 4,
     "title": "University Library",
     "category": "Study and research",
     "description": "Visit the University Library in room 1221 of the I. King Jordan Student Academic Center. Look for reservable study spaces, subject research guides, and resources about Deaf history and culture.",
@@ -67,7 +89,7 @@
   },
   {
     "id": "science-labs",
-    "order": 4,
+    "order": 5,
     "title": "Hall Memorial Building Science Labs",
     "category": "Academics",
     "description": "Undergraduates can conduct research alongside faculty in fields such as molecular genetics and ecology. The open DeafSpace lab layout supports visual communication and collaboration.",
@@ -89,7 +111,7 @@
   },
   {
     "id": "llrh6",
-    "order": 5,
+    "order": 6,
     "title": "Living and Learning Residence Hall 6",
     "category": "Residence hall",
     "description": "Opened in 2012, LLRH6 was Gallaudet’s first residence hall built using DeafSpace design principles. Its shared kitchens and collaboration rooms support everyday student life.",
@@ -111,7 +133,7 @@
   },
   {
     "id": "ballard-west",
-    "order": 6,
+    "order": 7,
     "title": "Ballard West",
     "category": "Residence hall",
     "description": "Ballard West and its twin, Ballard North, opened in 1965. Ballard West sits on the rise above Lincoln Circle and has a central atrium and open stairwell.",
@@ -132,8 +154,30 @@
     "sourceUrl": "https://gallaudet.edu/residence-life-housing/university-residence-halls/"
   },
   {
+    "id": "north-residences",
+    "title": "North residence halls",
+    "category": "Campus elevation",
+    "description": "The land rises toward Ballard West and Ballard North. This view shows the higher residential ground and the transition down toward Lincoln Circle.",
+    "position": [
+      49,
+      25,
+      -211
+    ],
+    "lookAt": [
+      134,
+      6,
+      -260
+    ],
+    "sourceLabel": "University residence halls",
+    "sourceUrl": "https://gallaudet.edu/residence-life-housing/university-residence-halls/",
+    "photo": "/stops/detail-north-residences.jpg",
+    "durationSec": 30,
+    "quickLink": true,
+    "order": 8
+  },
+  {
     "id": "ballard-north",
-    "order": 7,
+    "order": 9,
     "title": "Ballard North",
     "category": "Residence hall",
     "description": "Originally Cogswell Hall, this four-story residence hall is part of the Ballard Residential Complex. It is named with Ballard West for Melville Ballard, Gallaudet College’s first undergraduate degree recipient.",
@@ -154,8 +198,30 @@
     "sourceUrl": "https://gallaudet.edu/residence-life-housing/university-residence-halls/"
   },
   {
+    "id": "mssd-garage",
+    "title": "MSSD Garage",
+    "category": "Campus parking",
+    "description": "The Model Secondary School for the Deaf garage sits on the higher north side of campus. The decks and openings are simplified.",
+    "position": [
+      121,
+      26,
+      -394
+    ],
+    "lookAt": [
+      207,
+      3,
+      -381
+    ],
+    "sourceLabel": "Gallaudet parking zones",
+    "sourceUrl": "https://gallaudet.edu/public-safety/parking-and-traffic-information/zone-parking-locations-and-restrictions/",
+    "photo": "/stops/detail-mssd.jpg",
+    "durationSec": 30,
+    "quickLink": true,
+    "order": 10
+  },
+  {
     "id": "mssd",
-    "order": 8,
+    "order": 11,
     "title": "Model Secondary School for the Deaf (MSSD)",
     "category": "Clerc Center demonstration school",
     "description": "MSSD is a bilingual high school for deaf and hard of hearing students in grades 9–12. It offers academics, arts, athletics, and a residential program on the Gallaudet campus.",
@@ -177,7 +243,7 @@
   },
   {
     "id": "kdes",
-    "order": 9,
+    "order": 12,
     "title": "Kendall Demonstration Elementary School (KDES)",
     "category": "Clerc Center demonstration school",
     "description": "KDES is a day school for deaf and hard of hearing children from birth through eighth grade. It offers early language support and bilingual education.",
@@ -198,8 +264,30 @@
     "sourceUrl": "https://kdes.gallaudet.edu/"
   },
   {
+    "id": "kdes-garage",
+    "title": "KDES Garage",
+    "category": "Campus parking",
+    "description": "Gallaudet identifies upper and lower parking at Kendall Demonstration Elementary School. The model shows an approximate two-level structure in the school parking area.",
+    "position": [
+      355,
+      24,
+      -228
+    ],
+    "lookAt": [
+      426,
+      2,
+      -265
+    ],
+    "sourceLabel": "Gallaudet parking zones",
+    "sourceUrl": "https://gallaudet.edu/public-safety/parking-and-traffic-information/zone-parking-locations-and-restrictions/",
+    "photo": "/stops/detail-kdes.jpg",
+    "durationSec": 30,
+    "quickLink": true,
+    "order": 13
+  },
+  {
     "id": "carlin-hall",
-    "order": 10,
+    "order": 14,
     "title": "Carlin Hall",
     "category": "Residence hall",
     "description": "Carlin is Gallaudet’s largest residence hall. Built in 1979 and renovated in 2026, it is named for John Carlin, a Deaf artist and writer.",
@@ -220,8 +308,52 @@
     "sourceUrl": "https://gallaudet.edu/campus-design-facilities/campus-design-and-planning/capital-projects-and-construction-updates-for-the-start-of-the-2026-27-academic-year/"
   },
   {
+    "id": "hanson-upper",
+    "title": "Upper dining plaza",
+    "category": "Plaza Dining Hall",
+    "description": "This view looks across the raised pedestrian plaza toward the dining hall. The concrete deck sits above the garage approach.",
+    "position": [
+      127,
+      18,
+      -213
+    ],
+    "lookAt": [
+      210,
+      7,
+      -243
+    ],
+    "sourceLabel": "Official campus map",
+    "sourceUrl": "https://gallaudet.edu/visit/map-and-directions/",
+    "photo": "/stops/detail-hanson-upper.jpg",
+    "durationSec": 30,
+    "quickLink": true,
+    "order": 15
+  },
+  {
+    "id": "hanson",
+    "title": "Hanson Plaza and Plaza Dining Hall",
+    "category": "Upper plaza and East/West garages",
+    "description": "The dining hall approach is on the upper plaza. Below, the model shows the East and West parking areas and the low-clearance approach from Lincoln Circle.",
+    "position": [
+      121,
+      6.6,
+      -144
+    ],
+    "lookAt": [
+      156,
+      3.8,
+      -201
+    ],
+    "sourceLabel": "Street View of the lower approach",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=38.9084471,-76.9924256&heading=30",
+    "photo": "/stops/detail-hanson.jpg",
+    "durationSec": 30,
+    "quickLink": true,
+    "order": 16
+  },
+  {
     "id": "clerc-hall",
-    "order": 11,
+    "order": 17,
     "title": "Clerc Hall",
     "category": "Residence hall",
     "description": "Clerc Hall was Gallaudet’s first co-ed residence hall. Its suites include shared living and study space. The building honors Laurent Clerc, a pioneer of Deaf education in the United States.",
@@ -243,7 +375,7 @@
   },
   {
     "id": "ely-center",
-    "order": 12,
+    "order": 18,
     "title": "Ely Center",
     "category": "Student life",
     "description": "The second floor of Ely Center houses Gallaudet’s DeafSpace gaming arena. It gives the campus community a place to play together and supports the university’s varsity esports program.",
@@ -253,7 +385,7 @@
       150
     ],
     "lookAt": [
-      32.0,
+      32,
       7,
       107.1
     ],
@@ -264,8 +396,30 @@
     "sourceUrl": "https://gallaudet.edu/life/esports/"
   },
   {
+    "id": "field-house-garage",
+    "title": "Field House Garage",
+    "category": "Athletics parking",
+    "description": "Behind the Field House, striped surface parking follows the grade above an underground garage. The low concrete edge and recessed lower opening reflect the site seen from West Virginia Avenue.",
+    "position": [
+      174,
+      8.5,
+      260
+    ],
+    "lookAt": [
+      146,
+      3.6,
+      239
+    ],
+    "sourceLabel": "Field House surface and underground parking",
+    "sourceUrl": "https://gallaudet.edu/athletics/field-house/",
+    "photo": "/stops/detail-field-house.jpg",
+    "durationSec": 30,
+    "quickLink": true,
+    "order": 19
+  },
+  {
     "id": "hotchkiss-field",
-    "order": 13,
+    "order": 20,
     "title": "Hotchkiss Field and Berg Track",
     "category": "Athletics",
     "description": "Hotchkiss Field and Berg Track are part of Gallaudet’s athletics grounds. The grounds host Bison sports and intramurals, including student-run flag football and Ultimate Frisbee.",

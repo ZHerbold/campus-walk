@@ -59,3 +59,13 @@
 **Result:** Expanded the route to 13 stops using Gallaudet’s 2026–27 housing list and the schools’ official information. Added new camera views and illustrated fallbacks.
 
 **Kept / changed:** Kept the six original landmarks and the return from Hotchkiss Field to the gate. Added LLRH6, Ballard West, Ballard North, Carlin Hall, Clerc Hall, MSSD, and KDES. Benson Hall remains in the scene during its renovation.
+
+## 2026-12-03 00:29  · Codex
+
+**Prompt:** The field house garage looks weird, and I want all  of the new points of interest to be part of the tour
+
+**MCP calls:** Google Street View via Chrome. Sites `get_site`, `create_source_repository_write_credential`, `save_site_version`, and `deploy_site_version`.
+
+**Result:** Used Gallaudet’s parking description, mapped site geometry, and Street View to rebuild Field House Garage as a surface lot above a recessed underground level. Added all seven terrain and parking viewpoints to the guided sequence.
+
+**Kept / changed:** Kept the 13 prior stops and the Hotchkiss Field finale. Changed the terrain and parking selector into a shortcut to the same numbered tour stops and refreshed the Field House garage image.
