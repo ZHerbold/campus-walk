@@ -2,15 +2,14 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 
-test('the twenty unique stops are in tour order and have valid camera coordinates', () => {
+test('the fifteen unique stops are in tour order and have valid camera coordinates', () => {
   const stops = JSON.parse(readFileSync(new URL('../src/waypoints.json', import.meta.url)))
   assert.deepEqual(stops.map(stop => stop.id), [
-    'front-gate', 'sixth-street', 'chapel-hall', 'library', 'science-labs', 'llrh6',
-    'ballard-west', 'north-residences', 'ballard-north', 'mssd-garage', 'mssd', 'kdes',
-    'kdes-garage', 'carlin-hall', 'hanson-upper', 'hanson', 'clerc-hall', 'ely-center',
-    'field-house-garage', 'hotchkiss-field',
+    'front-gate', 'chapel-hall', 'library', 'science-labs', 'llrh6',
+    'ballard-west', 'north-residences', 'ballard-north', 'mssd', 'kdes',
+    'carlin-hall', 'hanson-upper', 'clerc-hall', 'ely-center', 'hotchkiss-field',
   ])
-  assert.deepEqual(stops.map(stop => stop.order), Array.from({ length: 20 }, (_, index) => index + 1))
+  assert.deepEqual(stops.map(stop => stop.order), Array.from({ length: 15 }, (_, index) => index + 1))
   for (const stop of stops) {
     for (const vector of [stop.position, stop.lookAt]) {
       assert.equal(vector.length, 3)
@@ -23,10 +22,10 @@ test('the twenty unique stops are in tour order and have valid camera coordinate
 
 test('navigation allows reverse travel and loops only at the last stop', async () => {
   const { nextStop } = await import('../src/tour.js')
-  assert.equal(nextStop(0, -1, 20), 0)
-  assert.equal(nextStop(1, -1, 20), 0)
-  assert.equal(nextStop(18, 1, 20), 19)
-  assert.equal(nextStop(19, 1, 20), 0)
+  assert.equal(nextStop(0, -1, 15), 0)
+  assert.equal(nextStop(1, -1, 15), 0)
+  assert.equal(nextStop(13, 1, 15), 14)
+  assert.equal(nextStop(14, 1, 15), 0)
 })
 
 test('tour targets follow the mapped campus geometry', () => {
@@ -72,7 +71,7 @@ test('Hanson Plaza spans a lower garage approach and an upper dining level', asy
 test('new flyovers preserve the reverse route and can be generated for adjacent stops', async () => {
   const { cameraLeg } = await import('../src/tour.js')
   const [from, to] = JSON.parse(readFileSync(new URL('../src/waypoints.json', import.meta.url)))
-    .filter(stop => ['kdes-garage', 'carlin-hall'].includes(stop.id))
+    .filter(stop => ['kdes', 'carlin-hall'].includes(stop.id))
   const points = cameraLeg(from, to)
   assert.ok(points.length > 2)
   assert.deepEqual(points[0], from.position)

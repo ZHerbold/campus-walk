@@ -79,3 +79,13 @@
 **Result:** Continued verification of the published 20-stop tour and confirmed that the live Field House image matches the corrected build.
 
 **Kept / changed:** Kept the published route and garage model.
+
+## 2026-12-03 00:42 EST · Codex
+
+**Prompt:** Lets go ahead and remove the garages as stops
+
+**MCP calls:** Sites `get_site`, `create_source_repository_write_credential`, `save_site_version`, and `deploy_site_version`.
+
+**Result:** Reduced the guided route to 15 stops by removing the garage viewpoints from navigation and the jump menu.
+
+**Kept / changed:** Retained the campus garage models, the residence halls, both schools, and the North Residence Halls and Upper Dining Plaza viewpoints.

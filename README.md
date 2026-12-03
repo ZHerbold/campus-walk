@@ -1,6 +1,6 @@
 # Campus Walk — Gallaudet University
 
-Campus Walk is a 20-stop guided 3D tour for prospective students, families, and first-time visitors. It places campus landmarks on a north-up campus layout with mapped footprints, streets, paths, athletic fields, and lidar terrain. The guided sequence includes the raised north residences, both Hanson Plaza viewpoints, and the parking structures. **Jump to terrain and parking** opens those same numbered stops directly. This is a student project. For campus directions, use [Gallaudet’s official map](https://gallaudet.edu/wp-content/uploads/2022/01/GU_Campus_Map_8.5x11-FINAL.pdf).
+Campus Walk is a 15-stop guided 3D tour for prospective students, families, and first-time visitors. It places campus landmarks on a north-up campus layout with mapped footprints, streets, paths, athletic fields, and lidar terrain. The guided sequence includes the North Residence Halls and Upper Dining Plaza viewpoints. **Jump to a terrain viewpoint** opens either of those numbered stops directly. This is a student project. For campus directions, use [Gallaudet’s official map](https://gallaudet.edu/wp-content/uploads/2022/01/GU_Campus_Map_8.5x11-FINAL.pdf).
 
 [Open the live tour](https://gallaudet-campus-walk.zander-herbold55.chatgpt.site)
 
@@ -39,7 +39,7 @@ The stops live in [src/waypoints.json](src/waypoints.json). Edit each stop’s o
 
 The ground mesh uses the District’s 2022 bare-earth lidar. The published raster has one-metre source resolution, sampled here at about five metres and stored as decimetres relative to a 20-metre datum in [src/terrain-data.json](src/terrain-data.json). The north residence halls sit on the modeled rise. Hanson Plaza’s upper walkway and its lower garage access are separate geometry, informed by OpenStreetMap’s stacked paths and the Lincoln Circle panorama.
 
-The parking stops show Hanson East and West together plus Sixth Street, Field House, MSSD, and KDES. Field House has a parking surface over a recessed garage behind the building. [Gallaudet’s description of the surface lot and underground garage](https://gallaudet.edu/athletics/field-house/) Gallaudet’s parking information and the mapped footprints locate the garages. Garage dimensions, internal layouts, ramps, deck heights, and the building connections are simplified estimates. The model is for orientation and should not be used for parking access, clearance, or accessibility planning.
+The campus model includes Hanson East and West, Sixth Street, Field House, MSSD, and KDES parking structures. Field House has a parking surface over a recessed garage behind the building. [Gallaudet’s description of the surface lot and underground garage](https://gallaudet.edu/athletics/field-house/) Gallaudet’s parking information and the mapped footprints locate the garages. Garage dimensions, internal layouts, ramps, deck heights, and the building connections are simplified estimates. The model is for orientation and should not be used for parking access, clearance, or accessibility planning.
 
 ## Credits and licensing
 
