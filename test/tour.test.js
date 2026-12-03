@@ -42,3 +42,21 @@ test('tour targets follow the mapped campus geometry', () => {
   assert.ok(gate[1] > chapel[1] && chapel[1] > library[1] && library[1] > science[1])
   assert.ok(ely[1] > library[1] && field[0] > library[0] && field[0] > science[0])
 })
+
+test('lidar represents the rise toward the north residence halls and Plaza Dining', async () => {
+  const { elevationAt } = await import('../src/terrain.js')
+  assert.ok(Math.abs(elevationAt(-66, 224) - 20.4) < 1)
+  assert.ok(elevationAt(97, -235) > elevationAt(162, -130) + 4)
+  assert.ok(elevationAt(214, -244) > elevationAt(143, -174) + 1)
+})
+
+test('Hanson Plaza spans a lower garage approach and an upper dining level', async () => {
+  const { garages, diningDeck, gradeAt } = await import('../src/terrain.js')
+  const hanson = garages.find(garage => garage.id === 'hanson')
+  assert.ok(hanson.decks.at(-1) - hanson.decks[0] >= 3)
+  assert.equal(hanson.decks.at(-1), diningDeck)
+  assert.ok(gradeAt(...hanson.center) < diningDeck - 3)
+  const fieldHouse = garages.find(garage => garage.id === 'field-house')
+  assert.equal(fieldHouse.decks.length, 2)
+  assert.ok(garages.some(garage => garage.id === 'sixth-street'))
+})

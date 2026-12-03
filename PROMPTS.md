@@ -39,3 +39,13 @@
 **Result:** Rebuilt the six-stop tour from open campus map geometry, using Gallaudet’s official map and Google Maps to check the layout. Added a north-up overview and captured a new image for each stop.
 
 **Kept / changed:** Kept the six stop descriptions, controls, illustrated fallback, and Polyfork lighting. Replaced the generic kit layout with mapped footprints and paths. Pulled six appropriate low-poly props and removed the unused lab and field tiles.
+
+## 2026-12-02 23:54 EST · Codex
+
+**Prompt:** Do you have access to elevation information? some of the dorms at the north side sits up on a second level? The cafeteria also is on a "second" level. I also want you to try and model parking garages too. Can you use street view too?
+
+**MCP calls:** Google Street View via Chrome. Sites `get_site`, `create_source_repository_write_credential`, `save_site_version`, and `deploy_site_version`.
+
+**Result:** Used DC GIS lidar to model ground elevations, checked campus landmarks against Gallaudet references and Google Street View, and added separate structures for parking decks and the raised dining approach.
+
+**Kept / changed:** Kept the six-stop guide and updated its scenery and fallback images. Added terrain and parking views for the northern residence halls, Hanson Plaza and its upper dining approach, Sixth Street, Field House, MSSD, and KDES. Exterior garage details and deck dimensions are approximations.

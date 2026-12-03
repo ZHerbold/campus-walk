@@ -1,6 +1,7 @@
 import campus from './campus-map.json'
+import { garages } from './terrain.js'
 
-export function drawOverview(canvas, stops, active) {
+export function drawOverview(canvas, stops, active, detail) {
   const context = canvas.getContext('2d')
   if (!context) return
   const { width, height } = canvas
@@ -40,13 +41,24 @@ export function drawOverview(canvas, stops, active) {
   context.setLineDash([4, 4])
   path(route, null, '#243e43', 1.4)
   context.setLineDash([])
+  for (const garage of garages) {
+    const [x, y] = point(garage.center)
+    context.fillStyle = detail?.id === garage.id ? '#e8b66f' : '#57677f'
+    context.fillRect(x - 4, y - 4, 8, 8)
+    context.fillStyle = detail?.id === garage.id ? '#142c34' : 'white'
+    context.textAlign = 'center'
+    context.textBaseline = 'middle'
+    context.font = 'bold 7px system-ui'
+    context.fillText('P', x, y)
+  }
   targets.forEach((coordinate, index) => {
+    const current = index === active && !detail
     const [x, y] = point(coordinate)
     context.beginPath()
-    context.arc(x, y, index === active ? 9 : 6.5, 0, Math.PI * 2)
-    context.fillStyle = index === active ? '#e8b66f' : '#243e43'
+    context.arc(x, y, current ? 9 : 6.5, 0, Math.PI * 2)
+    context.fillStyle = current ? '#e8b66f' : '#243e43'
     context.fill()
-    context.fillStyle = index === active ? '#142c34' : '#fff8e9'
+    context.fillStyle = current ? '#142c34' : '#fff8e9'
     context.textAlign = 'center'
     context.textBaseline = 'middle'
     context.font = 'bold 9px system-ui'

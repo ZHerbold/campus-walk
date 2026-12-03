@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { buildMappedCampus } from './campus.js'
+import { gradeAt } from './terrain.js'
 
 const via = [
   [[-79, 32, 215], [-108, 37, 191]],
@@ -26,7 +27,7 @@ export async function createCampus(canvas, marker, stops) {
     look.shadows(scene)
     renderer.shadowMap.autoUpdate = false
 
-    const vector = coords => new THREE.Vector3(...coords)
+    const vector = ([x, y, z]) => new THREE.Vector3(x, y + gradeAt(x, z), z)
     const target = vector(stops[0].lookAt)
     const initialPosition = vector(stops[0].position)
     const markerPoint = new THREE.Vector3()
@@ -58,15 +59,18 @@ export async function createCampus(canvas, marker, stops) {
       draw()
     }
 
-    function arrive(index) {
-      activeStop = index
-      const stop = stops[index]
+    function setCamera(stop) {
       camera.position.copy(vector(stop.position))
       target.copy(vector(stop.lookAt))
       markerPoint.copy(target)
       markerPoint.y += 0.3
       animating = false
       draw()
+    }
+
+    function arrive(index) {
+      activeStop = index
+      setCamera(stops[index])
     }
 
     camera.position.copy(initialPosition)
@@ -84,6 +88,10 @@ export async function createCampus(canvas, marker, stops) {
     canvas.dataset.scene = 'ready'
 
     return {
+      inspect(detail) {
+        activeStop = -1
+        setCamera(detail)
+      },
       async move(from, to, reducedMotion) {
         if (reducedMotion || from === to || activeStop !== from || lost) {
           arrive(to)

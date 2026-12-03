@@ -1,6 +1,8 @@
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import campus from './campus-map.json'
+import { addParking } from './parking.js'
+import { diningDeck, gradeAt, groundAt, terrainGrid } from './terrain.js'
 
 const palettes = {
   historic: ['#9a6250', '#505a56', '#dbc3a2'],
@@ -26,7 +28,19 @@ function surface(points, appearance, elevation, depth = 0) {
   return mesh
 }
 
-function roadMesh(points, width, appearance, elevation) {
+function roadMesh(points, width, appearance, elevation, sloped = false) {
+  if (sloped) {
+    points = points.flatMap(([x, z], index) => {
+      if (index === 0) return [[x, z]]
+      const [a, b] = points[index - 1]
+      const steps = Math.max(1, Math.ceil(Math.hypot(x - a, z - b) / 3.5))
+      return Array.from({ length: steps }, (_, i) => [
+        a + (x - a) * (i + 1) / steps,
+        b + (z - b) * (i + 1) / steps,
+      ])
+    })
+  }
+  const point = (x, z) => [x, elevation + (sloped ? gradeAt(x, z) : 0), z]
   const vertices = []
   const normals = []
   for (let index = 1; index < points.length; index++) {
@@ -39,7 +53,7 @@ function roadMesh(points, width, appearance, elevation) {
     const after = normals[Math.min(normals.length - 1, index)]
     const corner = before.clone().add(after).normalize()
     const offset = corner.multiplyScalar(width / (2 * Math.max(0.72, corner.dot(after))))
-    return [[x + offset.x, elevation, z + offset.y], [x - offset.x, elevation, z - offset.y]]
+    return [point(x + offset.x, z + offset.y), point(x - offset.x, z - offset.y)]
   })
   for (let index = 1; index < points.length; index++) {
     const [x, z] = points[index - 1]
@@ -66,10 +80,14 @@ function addBuildings(group) {
     const facade = material(colors[0])
     const roof = material(colors[1])
     for (const building of campus.buildings.filter(item => item.style === style)) {
+      if (building.id === '296967422' || building.id === '296970857') continue
       const { footprint, height } = building
-      const walls = surface(footprint, facade, 0.07, height)
+      const grades = footprint.map(([x, z]) => groundAt(x, z)).sort((a, b) => a - b)
+      const floorY = building.id === '296967717' ? diningDeck : grades[Math.floor(grades.length / 2)]
+      const base = Math.min(grades[0], floorY) - 0.45
+      const walls = surface(footprint, facade, base, floorY + height - base)
       walls.castShadow = true
-      group.add(walls, surface(footprint, roof, height + 0.08, 0.32))
+      group.add(walls, surface(footprint, roof, floorY + height + 0.025, 0.32))
       const edges = footprint.map((start, i) => [start, footprint[(i + 1) % footprint.length]])
       const winding = Math.sign(edges.reduce((total, [[x,z],[a,b]]) => total + x*b - a*z, 0))
       for (const [[x, z], [endX, endZ]] of edges) {
@@ -83,7 +101,7 @@ function addBuildings(group) {
           for (let floor = 0; floor < floors; floor++) {
             const along = (col + 0.5) / columns
             frame.position.set(x + along * dx + winding * dz / length * 0.06,
-              (floor + 0.56) * height / floors, z + along * dz - winding * dx / length * 0.06)
+              floorY + (floor + 0.56) * height / floors, z + along * dz - winding * dx / length * 0.06)
             frame.rotation.y = -Math.atan2(dz, dx)
             frame.scale.set(style === 'historic' ? 1.02 : 2.35, style === 'historic' ? 2.05 : 1.55, 0.16)
             frame.updateMatrix()
@@ -109,6 +127,7 @@ function addField(group, footprint) {
   across.normalize()
   along.normalize()
   const at = (x, z) => [center.x + across.x * x + along.x * z, center.y + across.y * x + along.y * z]
+  const y = groundAt(...center)
   const radius = halfWidth + 10
   function oval(offset) {
     const points = []
@@ -122,24 +141,44 @@ function addField(group, footprint) {
     return points
   }
 
-  group.add(surface(oval(0), material('#994d42'), 0.22))
-  group.add(surface(oval(-8), material('#688855'), 0.24))
+  group.add(surface(oval(0), material('#994d42'), y + 0.22))
+  group.add(surface(oval(-8), material('#688855'), y + 0.24))
   const paint = material('#e7d9bc')
   paint.side = THREE.DoubleSide
   for (let lane = 1; lane < 6; lane++) {
     const line = oval(-lane * 1.27)
-    group.add(roadMesh([...line, line[0]], 0.16, paint, 0.254))
+    group.add(roadMesh([...line, line[0]], 0.16, paint, y + 0.254))
   }
   const turf = ['#55784a', '#618750'].map(material)
   for (let stripe = 0; stripe < 10; stripe++) {
     const z = -halfLength + stripe * halfLength / 5
     const end = z + halfLength / 5
     group.add(surface([at(-halfWidth, z), at(halfWidth, z), at(halfWidth, end), at(-halfWidth, end)],
-      turf[stripe % 2], 0.26))
-    group.add(roadMesh([at(-halfWidth, z), at(halfWidth, z)], 0.18, paint, 0.275))
+      turf[stripe % 2], y + 0.26))
+    group.add(roadMesh([at(-halfWidth, z), at(halfWidth, z)], 0.18, paint, y + 0.275))
   }
   const edge = [...footprint, footprint[0]]
-  group.add(roadMesh(edge, 0.35, paint, 0.28))
+  group.add(roadMesh(edge, 0.35, paint, y + 0.28))
+}
+
+function addTerraceSteps(group, low, high, deck, appearance) {
+  const [a, b] = low
+  const [x, z] = high
+  const length = Math.hypot(x - a, z - b)
+  const yaw = Math.atan2(x - a, z - b)
+  const base = gradeAt(x, z)
+  const total = Math.max(1, Math.ceil(Math.abs(deck - base) / 0.18))
+  for (let i = 0; i < total; i++) {
+    const mix = (i + 0.5) / total
+    const height = deck + (base - deck) * (i + 1) / total
+    const xy = [a + (x - a) * mix, b + (z - b) * mix]
+    const thickness = Math.max(0.35, height - gradeAt(...xy) + 0.08)
+    const step = new THREE.Mesh(new THREE.BoxGeometry(3.3, thickness, length / total + 0.03), appearance)
+    step.rotation.y = yaw
+    step.position.set(xy[0], height - thickness / 2, xy[1])
+    step.receiveShadow = true
+    group.add(step)
+  }
 }
 
 function inside([x, z], ring) {
@@ -163,6 +202,7 @@ function addTrees(group, model) {
       if (campus.buildings.some(({ footprint }) => inside(point, footprint) || footprint.some(p => Math.hypot(point[0] - p[0], point[1] - p[1]) < 6))) continue
       if (campus.pitches.some(({ footprint }) => inside(point, footprint) || footprint.some(p => Math.hypot(point[0] - p[0], point[1] - p[1]) < 25))) continue
       if (avenues.some(p => Math.hypot(point[0] - p[0], point[1] - p[1]) < 7)) continue
+      if (Math.abs(groundAt(...point) - gradeAt(...point)) > 0.5) continue
       if (point[0] > 127 && point[0] < 275 && point[1] > -95 && point[1] < 120) continue
       sites.push([...point, noise])
     }
@@ -173,7 +213,7 @@ function addTrees(group, model) {
     if (!part.isMesh) return
     const grove = new THREE.InstancedMesh(part.geometry, part.material, sites.length)
     sites.forEach(([x, z, noise], index) => {
-      tree.position.set(x, 0.16, z)
+      tree.position.set(x, gradeAt(x, z) + 0.08, z)
       tree.rotation.y = noise * Math.PI
       tree.scale.setScalar(0.66 + noise * 0.30)
       tree.updateMatrix()
@@ -186,23 +226,48 @@ function addTrees(group, model) {
 
 export async function buildMappedCampus() {
   const group = new THREE.Group()
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(2200, 2200), material('#aab292'))
-  ground.rotation.x = -Math.PI / 2
-  ground.position.set(70, -0.09, -150)
-  ground.receiveShadow = true
-  group.add(ground, surface(campus.boundary, material('#8d9f76'), 0))
-  for (const green of campus.greens) group.add(surface(green, material('#789066'), 0.015))
+  const { columns, rows, origin: [x0, z0], spacing: [dx, dz] } = terrainGrid
+  const terrainGeometry = new THREE.PlaneGeometry((columns - 1) * dx, (rows - 1) * dz, columns - 1, rows - 1)
+  terrainGeometry.rotateX(-Math.PI / 2)
+  terrainGeometry.translate(x0 + (columns - 1) * dx / 2, 0, z0 + (rows - 1) * dz / 2)
+  const positions = terrainGeometry.getAttribute('position')
+  const colors = []
+  const lawn = new THREE.Color('#879b70')
+  const offCampus = new THREE.Color('#a6ad90')
+  const greens = new THREE.Color('#788f65')
+  const fieldGrass = new THREE.Color('#66864d')
+  const pitches = campus.pitches.filter(pitch => pitch.name !== 'Hotchkiss Field')
+  for (let index = 0; index < positions.count; index++) {
+    const x = positions.getX(index)
+    const z = positions.getZ(index)
+    positions.setY(index, gradeAt(x, z))
+    const color = inside([x, z], campus.boundary)
+      ? (pitches.some(({ footprint }) => inside([x, z], footprint))
+        ? fieldGrass
+        : campus.greens.some(ring => inside([x, z], ring)) ? greens : lawn)
+      : offCampus
+    colors.push(color.r, color.g, color.b)
+  }
+  terrainGeometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3))
+  terrainGeometry.computeVertexNormals()
+  const terrain = new THREE.Mesh(terrainGeometry, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }))
+  terrain.receiveShadow = true
+  group.add(terrain)
+  const horizon = new THREE.Mesh(new THREE.PlaneGeometry(2700, 2700), material('#a6ad90'))
+  horizon.rotation.x = -Math.PI / 2
+  horizon.position.set(70, -18, -150)
+  group.add(horizon)
 
   const road = material('#716f69')
   const sidewalk = material('#c5b7a0')
   road.side = sidewalk.side = THREE.DoubleSide
   for (const path of campus.paths) {
-    group.add(roadMesh(path.points, path.width, path.walk ? sidewalk : road, path.walk ? 0.112 : 0.08))
+    group.add(roadMesh(path.points, path.width, path.walk ? sidewalk : road, path.walk ? 0.20 : 0.15, true))
   }
   addBuildings(group)
   for (const { name, footprint } of campus.pitches) {
     if (name === 'Hotchkiss Field') addField(group, footprint)
-    else group.add(surface(footprint, material('#66864d'), 0.15))
+
   }
 
   const loader = new GLTFLoader()
@@ -215,7 +280,7 @@ export async function buildMappedCampus() {
   const assets = Object.fromEntries(models)
   function place(part, x, z, rotation = 0, scale = 1) {
     const item = assets[part].clone()
-    item.position.set(x, 0.16, z)
+    item.position.set(x, gradeAt(x, z) + 0.12, z)
     item.rotation.y = rotation
     item.scale.setScalar(scale)
     item.traverse(child => {
@@ -230,7 +295,7 @@ export async function buildMappedCampus() {
   const roofGeometry = new THREE.ExtrudeGeometry(chapelRoof, { depth: 38, bevelEnabled: false })
   roofGeometry.translate(0, 0, -19)
   const roof = new THREE.Mesh(roofGeometry, material('#555955'))
-  roof.position.set(-74.5, 11.35, 140)
+  roof.position.set(-74.5, groundAt(-84, 135) + 11.35, 140)
   roof.rotation.y = 1.07
   roof.castShadow = true
   group.add(roof)
@@ -245,7 +310,9 @@ export async function buildMappedCampus() {
   }
   for (const side of [-1, 1]) {
     const pier = new THREE.Mesh(new THREE.BoxGeometry(1.45, 3.45, 1.45), material('#ad8b70'))
-    pier.position.set(-66 + side * 4.9, 1.725, 224 + side * 2.45)
+    const x = -66 + side * 4.9
+    const z = 224 + side * 2.45
+    pier.position.set(x, gradeAt(x, z) + 1.725, z)
     pier.rotation.y = -0.48
     pier.castShadow = true
     group.add(pier)
@@ -253,6 +320,15 @@ export async function buildMappedCampus() {
       place('campus-railing-run', -66 + side * (4.9 + i * 1.35), 224 + side * (2.45 + i * 0.70), -0.48, 1.35)
     }
   }
+  addParking(group)
+  const upperWalk = material('#c6b69a')
+  upperWalk.side = THREE.DoubleSide
+  // The mapped layer-one walkway links the raised residential and dining approaches.
+  group.add(roadMesh([[124, -247], [129, -244], [131, -239], [128, -233],
+    [147, -224], [158, -218], [163, -216], [189, -203], [186, -197],
+    [207, -185], [217, -179]], 2.7, upperWalk, diningDeck + 0.10))
+  group.add(roadMesh([[189, -203], [200, -225], [188, -244]], 3.2, upperWalk, diningDeck + 0.11))
+  addTerraceSteps(group, [129, -244], [123, -250], diningDeck, upperWalk)
   addTrees(group, assets['oak-tree-50ee7c'])
   return group
 }

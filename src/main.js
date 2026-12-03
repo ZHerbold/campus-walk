@@ -1,4 +1,5 @@
 import stops from './waypoints.json'
+import { details } from './campus-details.js'
 import { drawOverview } from './overview.js'
 import { nextStop } from './tour.js'
 import './style.css'
@@ -12,10 +13,15 @@ const sceneImage = byId('scene-image')
 const status = byId('scene-status')
 const canvas = byId('campus')
 const marker = byId('marker')
+const detailPicker = byId('campus-detail')
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
 let current = 0
 let moving = false
 let scene
+
+for (const detail of details) {
+  detailPicker.add(new Option(detail.title, detail.id))
+}
 
 for (const stop of stops) {
   const item = document.createElement('li')
@@ -25,17 +31,19 @@ for (const stop of stops) {
 }
 
 function showStop() {
-  const stop = stops[current]
-  drawOverview(byId('overview-map'), stops, current)
-  byId('count').textContent = `${String(stop.order).padStart(2, '0')} / 06`
+  const detail = details.find(item => item.id === detailPicker.value)
+  const stop = detail || stops[current]
+  const image = detail ? `/stops/detail-${detail.id}.jpg` : stop.photo
+  drawOverview(byId('overview-map'), stops, current, detail)
+  byId('count').textContent = detail ? 'Campus details' : `${String(stop.order).padStart(2, '0')} / 06`
   byId('category').textContent = stop.category
   byId('stop-title').textContent = stop.title
   byId('description').textContent = stop.description
   byId('source').textContent = stop.sourceLabel
   byId('source').href = stop.sourceUrl
-  frame.hidden = !stop.photo
-  if (stop.photo) photo.src = stop.photo
-  sceneImage.style.backgroundImage = stop.photo ? `url("${stop.photo}")` : ''
+  frame.hidden = !image
+  if (image) photo.src = image
+  sceneImage.style.backgroundImage = image ? `url("${image}")` : ''
   back.disabled = current === 0
   next.textContent = current === stops.length - 1 ? 'Return to Main Gate' : 'Next stop'
   Array.from(byId('route').children).forEach((item, index) => {
@@ -49,6 +57,8 @@ async function navigate(direction) {
   const destination = nextStop(current, direction, stops.length)
   if (moving || destination === current) return
   moving = true
+  detailPicker.value = ''
+  detailPicker.disabled = true
   back.setAttribute('aria-disabled', 'true')
   next.setAttribute('aria-disabled', 'true')
   try {
@@ -56,6 +66,7 @@ async function navigate(direction) {
   } finally {
     current = destination
     moving = false
+    detailPicker.disabled = false
     back.removeAttribute('aria-disabled')
     next.removeAttribute('aria-disabled')
     showStop()
@@ -63,6 +74,12 @@ async function navigate(direction) {
   }
 }
 
+detailPicker.addEventListener('change', () => {
+  const detail = details.find(item => item.id === detailPicker.value)
+  if (detail) scene?.inspect(detail)
+  else scene?.move(current, current, true)
+  showStop()
+})
 back.addEventListener('click', () => navigate(-1))
 next.addEventListener('click', () => navigate(1))
 document.addEventListener('keydown', event => {
@@ -85,7 +102,9 @@ showStop()
 try {
   const { createCampus } = await import('./scene.js')
   scene = await createCampus(canvas, marker, stops)
-  await scene.move(0, current, true)
+  const detail = details.find(item => item.id === detailPicker.value)
+  if (detail) scene.inspect(detail)
+  else await scene.move(0, current, true)
   canvas.hidden = false
   status.hidden = true
 } catch (error) {

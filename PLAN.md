@@ -47,3 +47,4 @@ Oak Tree meshes dress the mapped grounds. OpenStreetMap supplies the campus boun
 - Dec 1 · Selected Sites for static hosting because Netlify required an account claim for a durable URL. Physical phone verification is pending.
 - Dec 1 · Published the public GitHub repository and Sites deployment. Built from a clean GitHub clone using the README and verified the signed-out live tour in desktop Chrome and an emulated phone browser.
 - Dec 2 · Rebuilt the scene from mapped geography, added a north-up overview, and selected six Polyfork props. Reframed all six stops around their actual landmark locations.
+- Dec 2 · Added measured terrain from DC GIS, updated all six camera views, and modeled the north residence rise, Hanson Plaza’s upper dining approach and lower deck, and the Sixth Street, Field House, MSSD, and KDES garages. Added optional detail views and refreshed the illustrated fallback.
